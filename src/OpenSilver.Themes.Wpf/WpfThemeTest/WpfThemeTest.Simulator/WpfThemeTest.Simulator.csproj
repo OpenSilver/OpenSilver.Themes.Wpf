@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenSilver.Simulator" Version="3.4.0-preview-2026-04-16-093540-542f63fa" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WpfThemeTest\WpfThemeTest.csproj" />
+  </ItemGroup>
+
+</Project>
