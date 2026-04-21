@@ -2,11 +2,16 @@
     x:Class="WpfThemeTest.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="clr-namespace:WpfThemeTest">
+    xmlns:local="clr-namespace:WpfThemeTest"
+    xmlns:wt="http://opensilver.net/themes/wpf">
     <Application.Resources>
         <ResourceDictionary>
 
         </ResourceDictionary>
     </Application.Resources>
+
+    <Application.Theme>
+        <wt:WpfTheme />
+    </Application.Theme>
 
 </Application>
