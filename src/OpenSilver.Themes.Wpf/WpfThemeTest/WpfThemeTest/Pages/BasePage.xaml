@@ -14,15 +14,15 @@
     
     <Canvas Background="Transparent" Height="2500">
         <TextBlock Canvas.Left="53" Canvas.Top="11" Text="Textblock" FontSize="13"/>
-        <HyperlinkButton Canvas.Left="150" Canvas.Top="11" Content="OpenSilver.net" NavigateUri="https://opensilver.net/" TargetName="_blank" />
-        <HyperlinkButton Canvas.Left="250" Canvas.Top="11" Content="OpenSilver.net" NavigateUri="https://opensilver.net/" TargetName="_blank" IsEnabled="False"/>
+        <!--<HyperlinkButton Canvas.Left="150" Canvas.Top="11" Content="OpenSilver.net" NavigateUri="https://opensilver.net/" TargetName="_blank" />
+        <HyperlinkButton Canvas.Left="250" Canvas.Top="11" Content="OpenSilver.net" NavigateUri="https://opensilver.net/" TargetName="_blank" IsEnabled="False"/>-->
 
 
         <Button Canvas.Left="53" Canvas.Top="53" Content="Button" FontSize="13" Padding="12,7"/>
         <!--<Button Canvas.Left="150" Canvas.Top="54" Content="Button" FontSize="13" Padding="12,7" Style="{StaticResource ClearFlatButtonStyle}"/>-->
         <Button Content="Button" FontSize="13" Padding="12,7" IsEnabled="False" Canvas.Left="132" Canvas.Top="53"/>
 
-        <ToggleButton Canvas.Left="53" Canvas.Top="90" Content="ToggleButton" FontSize="13" Padding="12,7" />
+        <!--<ToggleButton Canvas.Left="53" Canvas.Top="90" Content="ToggleButton" FontSize="13" Padding="12,7" />
         <ToggleButton Canvas.Left="168" Canvas.Top="90" Content="ToggleButton" FontSize="13" Padding="12,7" />
         <ToggleButton Canvas.Left="288" Canvas.Top="90" Content="ToggleButton" FontSize="13" Padding="12,7" IsEnabled="False"/>
 
@@ -249,7 +249,7 @@
         <Frame Canvas.Left="781" Canvas.Top="1000" MinHeight="100" MinWidth="100" Content="Use the Frame control to navigate" BorderBrush="#FF808080" BorderThickness="1" />
 
 
-        <!--<BusyIndicator Canvas.Left="379" Canvas.Top="1088" IsBusy="True" />-->
+        --><!--<BusyIndicator Canvas.Left="379" Canvas.Top="1088" IsBusy="True" />--><!--
 
 
         <TreeMap Canvas.Left="56" Canvas.Top="1688" Width="304" Height="200" ItemsSource="{Binding People}">
@@ -275,7 +275,7 @@
             </ValidationSummary.Errors>
         </ValidationSummary>
         <Rating Canvas.Left="592" Canvas.Top="1984" Width="104" Height="32" ItemCount="5" Value="0.65"   />
-        <Rating Canvas.Left="592" Canvas.Top="2032" Width="104" Height="32" ItemCount="5" Value="0.65" IsEnabled="False"  />
+        <Rating Canvas.Left="592" Canvas.Top="2032" Width="104" Height="32" ItemCount="5" Value="0.65" IsEnabled="False"  />-->
 
 
 

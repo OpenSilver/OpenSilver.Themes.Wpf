@@ -19,7 +19,7 @@
         </Grid.ColumnDefinitions>
         
         <!--Line series-->
-        <Chart Margin="10" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="400" Height="300" Title="Sales">
+        <!--<Chart Margin="10" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="400" Height="300" Title="Sales">
             <Chart.Axes>
                 <CategoryAxis Title="Month" Orientation="X" />
             </Chart.Axes>
@@ -28,7 +28,7 @@
                 <LineSeries Title="Product B" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductBSales}" />
                 <LineSeries Title="Product C" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductCSales}" />
                 <LineSeries Title="Product D" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductDSales}" />
-                <!--<LineSeries Title="Product E" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductESales}" />
+                --><!--<LineSeries Title="Product E" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductESales}" />
                 <LineSeries Title="Product F" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductFSales}" />
                 <LineSeries Title="Product G" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductGSales}" />
                 <LineSeries Title="Product H" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductHSales}" />
@@ -37,10 +37,10 @@
                 <LineSeries Title="Product K" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductKSales}" />
                 <LineSeries Title="Product L" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductLSales}" />
                 <LineSeries Title="Product M" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductMSales}" />
-                <LineSeries Title="Product N" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductNSales}" />-->
+                <LineSeries Title="Product N" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductNSales}" />--><!--
             </Chart.Series>
         </Chart>
-        <!--Scatter Series-->
+        --><!--Scatter Series--><!--
         <Chart Margin="10" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top" Width="600" Height="500" Title="Sales">
             <Chart.Axes>
                 <CategoryAxis Title="Month" Orientation="X" />
@@ -50,7 +50,7 @@
                 <ScatterSeries Title="Product B" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductBSales}" />
                 <ScatterSeries Title="Product C" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductCSales}" />
                 <ScatterSeries Title="Product D" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductDSales}" />
-                <!--<ScatterSeries Title="Product E" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductESales}" />
+                --><!--<ScatterSeries Title="Product E" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductESales}" />
                 <ScatterSeries Title="Product F" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductFSales}" />
                 <ScatterSeries Title="Product G" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductGSales}" />
                 <ScatterSeries Title="Product H" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductHSales}" />
@@ -59,10 +59,10 @@
                 <ScatterSeries Title="Product K" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductKSales}" />
                 <ScatterSeries Title="Product L" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductLSales}" />
                 <ScatterSeries Title="Product M" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductMSales}" />
-                <ScatterSeries Title="Product N" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductNSales}" />-->
+                <ScatterSeries Title="Product N" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductNSales}" />--><!--
             </Chart.Series>
         </Chart>
-        <!--Bubble Series-->
+        --><!--Bubble Series--><!--
         <Chart Margin="10" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Top" Width="600" Height="500" Title="Sales">
             <Chart.Axes>
                 <CategoryAxis Title="Month" Orientation="X" />
@@ -72,7 +72,7 @@
                 <BubbleSeries Title="Product B" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductBSales}" />
                 <BubbleSeries Title="Product C" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductCSales}" />
                 <BubbleSeries Title="Product D" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductDSales}" />
-                <!--<BubbleSeries Title="Product E" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductESales}" />
+                --><!--<BubbleSeries Title="Product E" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductESales}" />
                 <BubbleSeries Title="Product F" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductFSales}" />
                 <BubbleSeries Title="Product G" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductGSales}" />
                 <BubbleSeries Title="Product H" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductHSales}" />
@@ -81,10 +81,10 @@
                 <BubbleSeries Title="Product K" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductKSales}" />
                 <BubbleSeries Title="Product L" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductLSales}" />
                 <BubbleSeries Title="Product M" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductMSales}" />
-                <BubbleSeries Title="Product N" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductNSales}" />-->
+                <BubbleSeries Title="Product N" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductNSales}" />--><!--
             </Chart.Series>
         </Chart>
-        <!--Area Series-->
+        --><!--Area Series--><!--
         <Chart Margin="10" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top" Width="600" Height="500" Title="Sales">
             <Chart.Axes>
                 <CategoryAxis Title="Month" Orientation="X" />
@@ -97,7 +97,7 @@
             </Chart.Series>
         </Chart>
 
-        <!--Stacked Line Series-->
+        --><!--Stacked Line Series--><!--
         <Chart Margin="10" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Top" Width="600" Height="500" Title="Sales">
             <Chart.Axes>
                 <CategoryAxis Title="Month" Orientation="X" />
@@ -111,7 +111,7 @@
                 </StackedLineSeries>
             </Chart.Series>
         </Chart>
-        <!--Stacked Area series-->
+        --><!--Stacked Area series--><!--
         <Chart Margin="10" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top" Width="400" Height="500" Title="Sales">
             <Chart.Axes>
                 <CategoryAxis Title="Month" Orientation="X" />
@@ -126,7 +126,7 @@
             </Chart.Series>
         </Chart>
 
-        <!--Stacked to 100% Line Series-->
+        --><!--Stacked to 100% Line Series--><!--
         <Chart Margin="10" Grid.Row="3" HorizontalAlignment="Left" VerticalAlignment="Top" Width="600" Height="500" Title="Sales">
             <Chart.Axes>
                 <CategoryAxis Title="Month" Orientation="X" />
@@ -140,7 +140,7 @@
                 </Stacked100LineSeries>
             </Chart.Series>
         </Chart>
-        <!--Stacked to 100% Area Series-->
+        --><!--Stacked to 100% Area Series--><!--
         <Chart Margin="10" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top" Width="600" Height="500" Title="Sales">
             <Chart.Axes>
                 <CategoryAxis Title="Month" Orientation="X" />
@@ -153,6 +153,6 @@
                     <SeriesDefinition Title="Product D" DependentValueBinding="{Binding SalesAmount}" IndependentValuePath="Month" ItemsSource="{Binding ProductDSales}" />
                 </Stacked100AreaSeries>
             </Chart.Series>
-        </Chart>
+        </Chart>-->
     </Grid>
 </Page>

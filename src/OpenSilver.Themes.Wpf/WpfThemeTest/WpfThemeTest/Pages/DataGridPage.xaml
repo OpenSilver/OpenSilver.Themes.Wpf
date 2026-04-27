@@ -14,7 +14,7 @@
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <DataGrid ItemsSource="{Binding PagedProducts}" GridLinesVisibility="All" HeadersVisibility="All" RowDetailsVisibilityMode="VisibleWhenSelected">
+        <!--<DataGrid ItemsSource="{Binding PagedProducts}" GridLinesVisibility="All" HeadersVisibility="All" RowDetailsVisibilityMode="VisibleWhenSelected">
             <DataGrid.RowDetailsTemplate>
                 <DataTemplate>
                     <Grid Background="Transparent">
@@ -51,6 +51,6 @@
             </DataGrid.RowDetailsTemplate>
         </DataGrid>
         <DataPager x:Name="Pager" Source="{Binding PagedProducts}" Grid.Row="1"/>
-        <DataGrid Grid.Column="2" ItemsSource="{Binding GroupedProducts}" Grid.RowSpan="2"/>
+        <DataGrid Grid.Column="2" ItemsSource="{Binding GroupedProducts}" Grid.RowSpan="2"/>-->
     </Grid>
 </Page>
