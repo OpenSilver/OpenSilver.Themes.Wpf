@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Styles/WpfSystemBrushes.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Polyfills for WPF SystemParameters.* keys not present on OpenSilver (see Aero2 import script). -->
+    <sys:Boolean x:Key="Wpf_HasDropShadow">false</sys:Boolean>
+    <sys:Double x:Key="Wpf_VerticalScrollBarWidth">18</sys:Double>
+    <sys:Double x:Key="Wpf_HorizontalScrollBarHeight">18</sys:Double>
+    <sys:Double x:Key="Wpf_ScrollBarButtonSize">18</sys:Double>
+
+</ResourceDictionary>

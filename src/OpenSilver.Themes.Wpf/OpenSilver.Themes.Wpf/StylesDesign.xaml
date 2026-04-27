@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.xaml" />
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.xaml" />
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.Toolkit.xaml" />
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.Layout.Toolkit.xaml" />
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.Input.xaml" />
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.Input.Toolkit.xaml" />
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.Data.xaml" />
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.Data.DataForm.Toolkit.xaml" />
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.DataVisualization.Toolkit.xaml" />
+        <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Styles/Styles.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+</ResourceDictionary>
