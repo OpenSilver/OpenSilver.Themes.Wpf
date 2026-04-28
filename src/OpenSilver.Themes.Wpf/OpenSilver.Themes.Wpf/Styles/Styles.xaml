@@ -12,4 +12,21 @@
     <sys:Double x:Key="Wpf_HorizontalScrollBarHeight">18</sys:Double>
     <sys:Double x:Key="Wpf_ScrollBarButtonSize">18</sys:Double>
 
+
+    <SolidColorBrush x:Key="Theme_SystemColors.ControlTextBrushKey" Color="#FF000000"/>
+    <SolidColorBrush x:Key="Theme_SystemColors.HighlightBrushKey" Color="#FF0078D7"/>
+
+    <!-- Shared ButtonBase brushes (used by Button, ToggleButton, RepeatButton) -->
+    <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
+    <SolidColorBrush x:Key="Button.Static.Border" Color="#FF707070"/>
+    <SolidColorBrush x:Key="Button.MouseOver.Background" Color="#FFBEE6FD"/>
+    <SolidColorBrush x:Key="Button.MouseOver.Border" Color="#FF3C7FB1"/>
+    <SolidColorBrush x:Key="Button.Pressed.Background" Color="#FFC4E5F6"/>
+    <SolidColorBrush x:Key="Button.Pressed.Border" Color="#FF2C628B"/>
+    <SolidColorBrush x:Key="Button.Checked.Background" Color="#FFBCDDEE"/>
+    <SolidColorBrush x:Key="Button.Checked.Border" Color="#FF245A83"/>
+    <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
+    <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
+    <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
+
 </ResourceDictionary>
