@@ -19,7 +19,7 @@ namespace WpfThemeTest.Pages
             this.InitializeComponent();
 
             DataContext = new Data();
-            Pager.IsTotalItemCountFixed = true;
+            //Pager.IsTotalItemCountFixed = true;
         }
 
         // Executes when the user navigates to this page.

@@ -1,0 +1,24 @@
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+
+namespace WpfReference.Pages
+{
+    public partial class BasePage : Page
+    {
+        public BasePage()
+        {
+            this.InitializeComponent();
+        }
+
+        private void Thumb_DragDelta(object sender, DragDeltaEventArgs e)
+        {
+            var thumb = sender as Thumb;
+            if (thumb == null) return;
+            var left = Canvas.GetLeft(thumb) + e.HorizontalChange;
+            var top = Canvas.GetTop(thumb) + e.VerticalChange;
+
+            Canvas.SetLeft(thumb, left);
+            Canvas.SetTop(thumb, top);
+        }
+    }
+}

@@ -1,0 +1,24 @@
+<Window x:Class="WpfReference.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfReference"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid x:Name="MainBackground">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Base page" Click="ButtonBasePage_Click"/>
+            <Button Content="Alignments page" Click="ButtonAlignmentsPage_Click"/>
+            <Button Content="Default Controls page" Click="ButtonDefaultControlsPage_Click"/>
+            <Button Content="DataGrid page" Click="ButtonDataGridPage_Click"/>
+        </StackPanel>
+        <ScrollViewer x:Name="ScrollViewer1" VerticalScrollBarVisibility="Auto" Grid.Row="1">
+            <Frame x:Name="PageContainer" JournalOwnership="Automatic" Margin="5,0,0,30" NavigationUIVisibility="Hidden"/>
+        </ScrollViewer>
+    </Grid>
+</Window>

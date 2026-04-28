@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Samples/">
+    <Project Path="WpfReference/WpfReference.csproj" Id="b709d6f7-8751-4921-88ac-f2913256b96d" />
     <Project Path="WpfThemeTest/WpfThemeTest.Browser/WpfThemeTest.Browser.csproj" />
     <Project Path="WpfThemeTest/WpfThemeTest.Simulator/WpfThemeTest.Simulator.csproj" />
     <Project Path="WpfThemeTest/WpfThemeTest/WpfThemeTest.csproj" />
