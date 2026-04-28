@@ -15,6 +15,7 @@
 
     <SolidColorBrush x:Key="Theme_SystemColors.ControlTextBrushKey" Color="#FF000000"/>
     <SolidColorBrush x:Key="Theme_SystemColors.HighlightBrushKey" Color="#FF0078D7"/>
+    <SolidColorBrush x:Key="Theme_SystemColors.WindowBrushKey" Color="#FFFFFFFF"/>
 
     <!-- Shared ButtonBase brushes (used by Button, ToggleButton, RepeatButton) -->
     <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
@@ -28,5 +29,87 @@
     <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4"/>
     <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5"/>
     <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383"/>
+
+    <!-- TextBox / PasswordBox brushes -->
+    <SolidColorBrush x:Key="TextBox.Static.Border" Color="#FFABAdB3"/>
+    <SolidColorBrush x:Key="TextBox.MouseOver.Border" Color="#FF7EB4EA"/>
+    <SolidColorBrush x:Key="TextBox.Focus.Border" Color="#FF569DE5"/>
+
+    <!-- Shared CheckBox / RadioButton brushes (identical colors in Aero2) -->
+    <SolidColorBrush x:Key="OptionMark.Static.Background" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="OptionMark.Static.Border" Color="#FF707070"/>
+    <SolidColorBrush x:Key="OptionMark.Static.Glyph" Color="#FF212121"/>
+    <SolidColorBrush x:Key="OptionMark.MouseOver.Background" Color="#FFF3F9FF"/>
+    <SolidColorBrush x:Key="OptionMark.MouseOver.Border" Color="#FF5593FF"/>
+    <SolidColorBrush x:Key="OptionMark.MouseOver.Glyph" Color="#FF212121"/>
+    <SolidColorBrush x:Key="OptionMark.Pressed.Background" Color="#FFD9ECFF"/>
+    <SolidColorBrush x:Key="OptionMark.Pressed.Border" Color="#FF3C77DD"/>
+    <SolidColorBrush x:Key="OptionMark.Pressed.Glyph" Color="#FF212121"/>
+    <SolidColorBrush x:Key="OptionMark.Disabled.Background" Color="#FFE6E6E6"/>
+    <SolidColorBrush x:Key="OptionMark.Disabled.Border" Color="#FFBCBCBC"/>
+    <SolidColorBrush x:Key="OptionMark.Disabled.Glyph" Color="#FF707070"/>
+
+    <!-- SystemColors polyfill for GrayText -->
+    <SolidColorBrush x:Key="Theme_SystemColors.GrayTextBrushKey" Color="#FF6D6D6D"/>
+
+    <!-- ListBox brushes -->
+    <SolidColorBrush x:Key="ListBox.Static.Background" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="ListBox.Static.Border" Color="#FFABADB3"/>
+    <SolidColorBrush x:Key="ListBox.Disabled.Background" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="ListBox.Disabled.Border" Color="#FFD9D9D9"/>
+
+    <!-- ListBoxItem brushes -->
+    <SolidColorBrush x:Key="Item.MouseOver.Background" Color="#1F26A0DA"/>
+    <SolidColorBrush x:Key="Item.MouseOver.Border" Color="#a826A0Da"/>
+    <SolidColorBrush x:Key="Item.SelectedActive.Background" Color="#3D26A0DA"/>
+    <SolidColorBrush x:Key="Item.SelectedActive.Border" Color="#FF26A0DA"/>
+    <SolidColorBrush x:Key="Item.SelectedInactive.Background" Color="#3DDADADA"/>
+    <SolidColorBrush x:Key="Item.SelectedInactive.Border" Color="#FFDADADA"/>
+
+    <!-- ScrollBar brushes -->
+    <SolidColorBrush x:Key="ScrollBar.Static.Background" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="ScrollBar.Static.Border" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="ScrollBar.Static.Glyph" Color="#FF606060"/>
+    <SolidColorBrush x:Key="ScrollBar.Static.Thumb" Color="#FFCDCDCD"/>
+    <SolidColorBrush x:Key="ScrollBar.MouseOver.Background" Color="#FFDADADA"/>
+    <SolidColorBrush x:Key="ScrollBar.MouseOver.Border" Color="#FFDADADA"/>
+    <SolidColorBrush x:Key="ScrollBar.MouseOver.Glyph" Color="#FF000000"/>
+    <SolidColorBrush x:Key="ScrollBar.MouseOver.Thumb" Color="#FFA6A6A6"/>
+    <SolidColorBrush x:Key="ScrollBar.Pressed.Background" Color="#FF606060"/>
+    <SolidColorBrush x:Key="ScrollBar.Pressed.Border" Color="#FF606060"/>
+    <SolidColorBrush x:Key="ScrollBar.Pressed.Thumb" Color="#FF606060"/>
+    <SolidColorBrush x:Key="ScrollBar.Pressed.Glyph" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="ScrollBar.Disabled.Glyph" Color="#FFBFBFBF"/>
+
+    <!-- Slider brushes -->
+    <SolidColorBrush x:Key="SliderThumb.Static.Background" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="SliderThumb.Static.Border" Color="#FFACACAC"/>
+    <SolidColorBrush x:Key="SliderThumb.MouseOver.Background" Color="#FFDCECFC"/>
+    <SolidColorBrush x:Key="SliderThumb.MouseOver.Border" Color="#FF7EB4EA"/>
+    <SolidColorBrush x:Key="SliderThumb.Pressed.Background" Color="#FFDAECFC"/>
+    <SolidColorBrush x:Key="SliderThumb.Pressed.Border" Color="#FF569DE5"/>
+    <SolidColorBrush x:Key="SliderThumb.Disabled.Background" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="SliderThumb.Disabled.Border" Color="#FFD9D9D9"/>
+    <SolidColorBrush x:Key="SliderThumb.Track.Background" Color="#FFE7EAEA"/>
+    <SolidColorBrush x:Key="SliderThumb.Track.Border" Color="#FFD6D6D6"/>
+
+    <!-- SystemColors polyfills for TreeView -->
+    <SolidColorBrush x:Key="Theme_SystemColors.ControlBrushKey" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="Theme_SystemColors.HighlightTextBrushKey" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Theme_SystemColors.InactiveSelectionHighlightBrushKey" Color="#FFDADADA"/>
+    <SolidColorBrush x:Key="Theme_SystemColors.InactiveSelectionHighlightTextBrushKey" Color="#FF000000"/>
+
+    <!-- TreeView brushes -->
+    <SolidColorBrush x:Key="TreeView.Static.Border" Color="#FF828790"/>
+
+    <!-- TreeViewItem expand arrow brushes -->
+    <SolidColorBrush x:Key="TreeViewItem.TreeArrow.Static.Stroke" Color="#FF818181"/>
+    <SolidColorBrush x:Key="TreeViewItem.TreeArrow.Static.Fill" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="TreeViewItem.TreeArrow.Static.Checked.Stroke" Color="#FF262626"/>
+    <SolidColorBrush x:Key="TreeViewItem.TreeArrow.Static.Checked.Fill" Color="#FF595959"/>
+    <SolidColorBrush x:Key="TreeViewItem.TreeArrow.MouseOver.Stroke" Color="#FF27C7F7"/>
+    <SolidColorBrush x:Key="TreeViewItem.TreeArrow.MouseOver.Fill" Color="#FFCCEEFB"/>
+    <SolidColorBrush x:Key="TreeViewItem.TreeArrow.MouseOver.Checked.Stroke" Color="#FF1CC4F7"/>
+    <SolidColorBrush x:Key="TreeViewItem.TreeArrow.MouseOver.Checked.Fill" Color="#FF82DFFB"/>
 
 </ResourceDictionary>

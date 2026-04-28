@@ -29,7 +29,7 @@
         <RepeatButton Canvas.Left="376" Canvas.Top="53" Width="120" Height="32" Content="Repeat Button" FontSize="13" Padding="12,7" IsEnabled="False"/>
 
 
-        <!--<TextBox Canvas.Left="55" Canvas.Top="129" Text="{Binding SomeString, Mode=TwoWay, ValidatesOnDataErrors=True}" FontSize="13" AcceptsReturn="True" MinWidth="80">
+        <TextBox Canvas.Left="55" Canvas.Top="129" Text="{Binding SomeString, Mode=TwoWay, ValidatesOnDataErrors=True}" FontSize="13" AcceptsReturn="True" MinWidth="80">
             <TextBox.ContextMenu>
                 <ContextMenu HorizontalAlignment="Center" VerticalAlignment="Center">
                     <MenuItem Header="Item1" />
@@ -44,16 +44,15 @@
         <PasswordBox Canvas.Left="240" Canvas.Top="129" Password="passw0rd" FontSize="13"/>
         <PasswordBox Canvas.Left="320" Canvas.Top="129" Password="passw0rd" FontSize="13" IsEnabled="False"/>
 
-        <AutoCompleteBox Canvas.Left="420" Canvas.Top="129"  Width="120" Height="32" FontSize="13" ItemsSource="{Binding People}" ValueMemberPath="FirstName" />
+        <!--<AutoCompleteBox Canvas.Left="420" Canvas.Top="129"  Width="120" Height="32" FontSize="13" ItemsSource="{Binding People}" ValueMemberPath="FirstName" />
         <AutoCompleteBox Canvas.Left="550" Canvas.Top="129"  Width="120" Height="32" FontSize="13" ItemsSource="{Binding People}" ValueMemberPath="FirstName" IsEnabled="False" />
-
 
         <NumericUpDown Canvas.Left="700" Canvas.Top="53" />
         <NumericUpDown Canvas.Left="830" Canvas.Top="53" IsEnabled="False"/>
         <TimeUpDown Canvas.Left="700" Canvas.Top="90" Value="00:00"/>
         <TimeUpDown Canvas.Left="830" Canvas.Top="90" Value="00:00" IsEnabled="False"/>
         <DomainUpDown x:Name="EnabledDomainUpDown" Canvas.Left="700" Canvas.Top="129" ItemsSource="{Binding People}" ValueMemberPath="FirstName" />
-        <DomainUpDown Canvas.Left="830" Canvas.Top="129" ItemsSource="{Binding People}" ValueMemberPath="FirstName" Value="{Binding Value, ElementName=EnabledDomainUpDown}" IsEnabled="False"/>
+        <DomainUpDown Canvas.Left="830" Canvas.Top="129" ItemsSource="{Binding People}" ValueMemberPath="FirstName" Value="{Binding Value, ElementName=EnabledDomainUpDown}" IsEnabled="False"/>-->
 
         <CheckBox Canvas.Left="56" Canvas.Top="177" Content="Checkbox" FontSize="13" IsThreeState="True" />
         <CheckBox Canvas.Left="156" Canvas.Top="177" Content="Checkbox" FontSize="13" IsThreeState="True" IsEnabled="False" IsChecked="True"/>
@@ -63,15 +62,18 @@
         <RadioButton Canvas.Left="170" Canvas.Top="210" Content="RadioButton" FontSize="13" />
         <RadioButton Canvas.Left="280" Canvas.Top="210" Content="RadioButton" FontSize="13" GroupName="disabled" IsChecked="True" IsEnabled="False"/>
         <RadioButton Canvas.Left="390" Canvas.Top="210" Content="RadioButton" FontSize="13" GroupName="disabled" IsEnabled="False"/>
-        
-        <DatePicker Canvas.Left="57" Canvas.Top="254" FontSize="13" />
+
+        <!--<DatePicker Canvas.Left="57" Canvas.Top="254" FontSize="13" />
         <DatePicker Canvas.Left="197" Canvas.Top="254" FontSize="13" IsEnabled="False"/>
         <TimePicker Canvas.Left="356" Canvas.Top="253" FontSize="13"    />
         <TimePicker Canvas.Left="500" Canvas.Top="253" FontSize="13" IsEnabled="False"/>
         <Calendar x:Name="EnabledCalendar" Canvas.Left="640" Canvas.Top="254" SelectionMode="MultipleRange" />
-        <Calendar Canvas.Left="947" Canvas.Top="254" SelectionMode="MultipleRange" SelectedDate="{Binding ElementName=EnabledCalendar, Path=SelectedDate}" IsEnabled="False"/>
+        <Calendar Canvas.Left="947" Canvas.Top="254" SelectionMode="MultipleRange" SelectedDate="{Binding ElementName=EnabledCalendar, Path=SelectedDate}" IsEnabled="False"/>-->
         <Slider x:Name="ValueSlider" Canvas.Left="64" Canvas.Top="300" MinWidth="60" />
         <Slider x:Name="VerticalValueSlider" Canvas.Left="164" Canvas.Top="300" MinHeight="60" Orientation="Vertical"/>
+
+        <TextBlock Text="{Binding Value, ElementName=ValueSlider}" Canvas.Left="64" Canvas.Top="350"  />
+        <TextBlock Text="{Binding Value, ElementName=VerticalValueSlider}" Canvas.Left="164" Canvas.Top="350"  />
         <Slider Canvas.Left="264" Canvas.Top="300" MinWidth="60" IsEnabled="False" Value="{Binding ElementName=ValueSlider, Path=Value}"/>
         <Slider Canvas.Left="364" Canvas.Top="300" MinHeight="60" Orientation="Vertical" IsEnabled="False" Value="{Binding ElementName=VerticalValueSlider, Path=Value}"/>
         <ListBox Canvas.Left="53" Canvas.Top="370" Width="200" Height="150" FontSize="13" SelectionMode="Multiple">
@@ -90,14 +92,14 @@
             <ListBoxItem Content="Item5" />
             <ListBoxItem Content="Item6" />
         </ListBox>
-        <ComboBox Canvas.Left="490" Canvas.Top="370" MinWidth="66" Padding="6,4" FontSize="13" flatdesign:FlatDesignProperties.Label="Pick an item">
+        <!--<ComboBox Canvas.Left="490" Canvas.Top="370" MinWidth="66" Padding="6,4" FontSize="13">
             <ComboBoxItem Content="Item1" IsSelected="True" />
             <ComboBoxItem Content="Item2" />
         </ComboBox>
-        <ComboBox Canvas.Left="490" Canvas.Top="410" MinWidth="66" Padding="6,4" FontSize="13" flatdesign:FlatDesignProperties.Label="Pick an item" IsEnabled="False">
+        <ComboBox Canvas.Left="490" Canvas.Top="410" MinWidth="66" Padding="6,4" FontSize="13" IsEnabled="False">
             <ComboBoxItem Content="Item1" IsSelected="True" />
             <ComboBoxItem Content="Item2" />
-        </ComboBox>
+        </ComboBox>-->
         <TreeView Canvas.Left="53" Canvas.Top="520" FontSize="13">
             <TreeViewItem Header="Root" IsExpanded="True">
                 <TreeViewItem Header="Child 1" IsExpanded="True">
@@ -122,7 +124,7 @@
                 </TreeViewItem>
             </TreeViewItem>
         </TreeView>
-        <ItemsControl Canvas.Left="580" Canvas.Top="370">
+        <!--<ItemsControl Canvas.Left="580" Canvas.Top="370">
             <TextBlock Text="Item 1" />
             <TextBlock Text="Item 2" />
             <TextBlock Text="Item 3" />
