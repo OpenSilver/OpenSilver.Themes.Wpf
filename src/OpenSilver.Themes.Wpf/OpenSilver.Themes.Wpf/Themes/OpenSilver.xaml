@@ -132,9 +132,11 @@
     <Style TargetType="RepeatButton"
            BasedOn="{StaticResource WpfDefaultRepeatButtonStyle}" />
 
-    <!--TextBox-->
-    <!-- OpenSilver adaptation: removed KeyboardNavigation.TabNavigation (enum value 'None' not available),
-       Stylus.IsFlicksEnabled, ScrollViewer.PanningMode (types not available) -->
+  <!--TextBox-->
+  <!-- OpenSilver adaptation: removed the following setters that cause build errors:
+       - KeyboardNavigation.TabNavigation="None" : KeyboardNavigationMode.None not defined in OpenSilver
+       - Stylus.IsFlicksEnabled="False" : System.Windows.Input.Stylus type not available
+       - ScrollViewer.PanningMode="VerticalFirst" : PanningMode type not available -->
     <Style x:Key="WpfDefaultTextBoxStyle" TargetType="{x:Type TextBox}">
         <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.WindowBrushKey}"/>
         <Setter Property="BorderBrush" Value="{StaticResource TextBox.Static.Border}"/>
@@ -239,9 +241,11 @@
     <Style TargetType="CheckBox"
            BasedOn="{StaticResource WpfDefaultCheckBoxStyle}" />
 
-    <!--PasswordBox-->
-    <!-- OpenSilver adaptation: removed KeyboardNavigation.TabNavigation (enum value 'None' not available),
-       Stylus.IsFlicksEnabled, ScrollViewer.PanningMode (types not available) -->
+  <!--PasswordBox-->
+  <!-- OpenSilver adaptation: removed the following setters that cause build errors:
+       - KeyboardNavigation.TabNavigation="None" : KeyboardNavigationMode.None not defined in OpenSilver
+       - Stylus.IsFlicksEnabled="False" : System.Windows.Input.Stylus type not available
+       - ScrollViewer.PanningMode="VerticalFirst" : PanningMode type not available -->
     <Style x:Key="WpfDefaultPasswordBoxStyle" TargetType="{x:Type PasswordBox}">
         <Setter Property="PasswordChar" Value="●"/>
         <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.WindowBrushKey}"/>
@@ -332,8 +336,10 @@
            BasedOn="{StaticResource WpfDefaultRadioButtonStyle}" />
 
     <!--ListBoxItem-->
-    <!-- OpenSilver adaptation: replaced Selector.IsSelectionActive MultiTriggers with MultiDataTriggers
-       binding to the parent ListBox's IsKeyboardFocusWithin (Selector.IsSelectionActiveProperty not available) -->
+    <!-- OpenSilver adaptation: Selector.IsSelectionActiveProperty is not defined in OpenSilver.
+       Original WPF uses two MultiTriggers keyed on Selector.IsSelectionActive (True/False) + IsSelected
+       to switch between active (blue) and inactive (gray) selection colors.
+       Workaround: MultiDataTriggers that bind to the parent ListBox's IsKeyboardFocusWithin instead. -->
     <Style x:Key="WpfDefaultListBoxItemStyle" TargetType="{x:Type ListBoxItem}">
         <Setter Property="SnapsToDevicePixels" Value="True"/>
         <Setter Property="Padding" Value="4,1"/>
@@ -385,9 +391,12 @@
            BasedOn="{StaticResource WpfDefaultListBoxItemStyle}" />
 
     <!--ListBox-->
-    <!-- OpenSilver adaptation: removed ScrollViewer.PanningMode, Stylus.IsFlicksEnabled,
-       VirtualizingPanel.IsVirtualizingWhenGrouping MultiTrigger (types not available) -->
-    <Style x:Key="WpfDefaultListBoxStyle" TargetType="{x:Type ListBox}">
+  <!-- OpenSilver adaptation: removed the following that cause build errors:
+       - ScrollViewer.PanningMode="Both" : PanningMode type not available
+       - Stylus.IsFlicksEnabled="False" : System.Windows.Input.Stylus type not available
+       - MultiTrigger on IsGrouping + VirtualizingPanel.IsVirtualizingWhenGrouping :
+         VirtualizingPanel.IsVirtualizingWhenGrouping not defined in OpenSilver -->
+  <Style x:Key="WpfDefaultListBoxStyle" TargetType="{x:Type ListBox}">
         <Setter Property="Background" Value="{StaticResource ListBox.Static.Background}"/>
         <Setter Property="BorderBrush" Value="{StaticResource ListBox.Static.Border}"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -401,7 +410,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBox}">
                     <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" Padding="1">
-                        <!-- OpenSilver adaptation: explicit ScrollBar visibility bindings (attached property inheritance may not work) -->
+                        <!-- OpenSilver adaptation: in WPF, the ScrollViewer inherits ScrollViewer.HorizontalScrollBarVisibility
+                 and VerticalScrollBarVisibility attached properties from the parent ListBox automatically.
+                 In OpenSilver this inheritance doesn't work, so we bind them explicitly via TemplateBinding. -->
                         <ScrollViewer Padding="{TemplateBinding Padding}" Focusable="false"
                           HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
                           VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
@@ -422,8 +433,11 @@
            BasedOn="{StaticResource WpfDefaultListBoxStyle}" />
 
     <!--ScrollBar-->
-    <!-- OpenSilver adaptation: uses Modern theme structure (named elements, VisualStateManager,
-       both orientations in one template) instead of WPF Track/Commands approach.
+    <!-- OpenSilver adaptation: WPF ScrollBar uses Track control, static ScrollBar.*Command bindings,
+       SystemParameters.*Key dynamic resources, and separate templates for each orientation via Style.Triggers.
+       None of these are available in OpenSilver. Rewritten using the proven OpenSilver pattern from the
+       Modern theme: named elements (VerticalSmallDecrease, VerticalThumb, etc.), VisualStateManager,
+       both orientations in one template toggled by Visibility.
        Aero2 arrow Path data, colors, and 18px proportions are preserved. -->
     <Style x:Key="WpfDefaultScrollBarStyle" TargetType="ScrollBar">
         <Setter Property="IsTabStop" Value="False"/>
@@ -637,8 +651,12 @@
     </Style>
 
     <!--Slider-->
-    <!-- OpenSilver adaptation: uses Modern theme structure (named elements, both orientations in one template)
-       instead of WPF Track/Commands/TickBar approach. Aero2 colors and proportions preserved. -->
+    <!-- OpenSilver adaptation: WPF Slider uses Track control, Slider.DecreaseLarge/IncreaseLarge static
+       commands, TickBar controls, and separate templates for horizontal/vertical via Style.Triggers.
+       None of these are available in OpenSilver. Rewritten using the OpenSilver pattern from the Modern
+       theme: named elements (HorizontalThumb, HorizontalTrackLargeChangeDecreaseRepeatButton, etc.),
+       both orientations in one template toggled by Visibility.
+       Aero2 track/thumb colors and proportions (11x18 / 18x11 thumb) are preserved. TickBar omitted. -->
     <Style x:Key="WpfDefaultSliderStyle" TargetType="Slider">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
@@ -695,9 +713,12 @@
            BasedOn="{StaticResource WpfDefaultSliderStyle}" />
 
     <!--TreeView-->
-    <!-- OpenSilver adaptation: removed ScrollViewer.PanningMode, Stylus.IsFlicksEnabled,
-       VirtualizingPanel triggers (not available) -->
-    <Style x:Key="WpfDefaultTreeViewStyle" TargetType="{x:Type TreeView}">
+  <!-- OpenSilver adaptation: removed the following that cause build errors:
+       - ScrollViewer.PanningMode="Both" : PanningMode type not available
+       - Stylus.IsFlicksEnabled="False" : System.Windows.Input.Stylus type not available
+       - VirtualizingPanel.IsVirtualizing trigger + VirtualizingStackPanel ItemsPanel :
+         VirtualizingPanel not fully available in OpenSilver -->
+  <Style x:Key="WpfDefaultTreeViewStyle" TargetType="{x:Type TreeView}">
         <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.WindowBrushKey}"/>
         <Setter Property="BorderBrush" Value="{StaticResource TreeView.Static.Border}"/>
         <Setter Property="BorderThickness" Value="1"/>
@@ -730,9 +751,14 @@
            BasedOn="{StaticResource WpfDefaultTreeViewStyle}" />
 
     <!--TreeViewItem-->
-    <!-- OpenSilver adaptation: uses VisualStateManager (ExpansionStates, SelectionStates, HasItemsStates)
-       instead of WPF ControlTemplate.Triggers for expand/collapse/selection (required by OpenSilver).
-       Also removed ContentSource on ContentPresenter (not available). -->
+    <!-- OpenSilver adaptation: WPF TreeViewItem uses ControlTemplate.Triggers for IsExpanded, HasItems,
+       IsSelected, and IsSelectionActive. OpenSilver's TreeViewItem requires VisualStateManager with
+       specific state groups: ExpansionStates (Collapsed/Expanded), HasItemsStates (HasItems/NoItems),
+       SelectionStates (Unselected/Selected/SelectedInactive). Template rewritten accordingly.
+       Also: ContentPresenter.ContentSource="Header" not available, uses Content="{TemplateBinding Header}".
+       Also: Header is a Button (ClickMode="Hover") instead of a plain ContentPresenter, following the
+       Modern theme pattern, to ensure clicks on child items properly trigger selection.
+       Also: FocusVisualStyle setter removed (was {x:Null} referencing a custom empty style). -->
     <Style x:Key="WpfDefaultTreeViewItemStyle" TargetType="TreeViewItem">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="HorizontalContentAlignment" Value="{Binding Path=HorizontalContentAlignment,RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
@@ -815,8 +841,12 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
-                        <!-- OpenSilver adaptation: uses two overlapping Path elements (normal + hover) to avoid
-                 VSM cross-group conflict when both CommonStates and CheckStates animate Fill/Stroke -->
+                <!-- OpenSilver adaptation: WPF uses ControlTemplate.Triggers with IsChecked, IsMouseOver, and a
+                 MultiTrigger (IsMouseOver+IsChecked) to change the arrow's Fill/Stroke colors.
+                 OpenSilver requires VisualStateManager, but CommonStates and CheckStates are independent
+                 groups that can't both animate Fill/Stroke without conflict (leaving hover resets checked colors).
+                 Workaround: two overlapping Path elements (NormalPath + HoverPath). CommonStates toggles their
+                 Opacity, CheckStates changes NormalPath colors and both rotations. No cross-group conflicts. -->
                         <ToggleButton x:Name="ExpanderButton" Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center" IsTabStop="False" Cursor="Hand">
                             <ToggleButton.Template>
                                 <ControlTemplate TargetType="ToggleButton">
