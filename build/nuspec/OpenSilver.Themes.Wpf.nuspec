@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package >
+  <metadata>
+    <id>OpenSilver.Themes.Wpf</id>
+    <version>$PackageVersion$</version>
+    <authors>Userware</authors>
+    <projectUrl>https://www.opensilver.net</projectUrl>
+    <repository type="git" url="https://github.com/OpenSilver/OpenSilver.Themes.Wpf" />
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">MIT</license>
+    <description>Styles for controls with a more Wpf look in OpenSilver.</description>
+    <copyright>Copyright (c) 2025, Userware. All rights reserved.</copyright>
+    <tags>opensilver silverlight wpf webassembly csharp xaml wasm dotnet .net C# javascript html html5 blazor mono Wpf theme styles</tags>
+    <icon>images\icon.png</icon>
+    <dependencies>
+      <group targetFramework="netstandard2.0">
+        <dependency id="OpenSilver" version="$OpenSilverVersion$" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+  
+    <!-- OpenSilver.Themes.Wpf -->
+    <file src="..\..\src\OpenSilver.Themes.Wpf\OpenSilver.Themes.Wpf\bin\$Configuration$\netstandard2.0\OpenSilver.Themes.Wpf.dll" target="lib\netstandard2.0\OpenSilver.Themes.Wpf.dll" />
+
+    <!-- Icon -->
+    <file src="icon.png" target="images\icon.png" />
+  </files>
+</package>
