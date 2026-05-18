@@ -18,7 +18,8 @@
             <Button Content="DataGrid page" Click="ButtonDataGridPage_Click"/>
         </StackPanel>
         <ScrollViewer x:Name="ScrollViewer1" VerticalScrollBarVisibility="Auto" Grid.Row="1">
-            <Frame x:Name="PageContainer" JournalOwnership="Automatic" Margin="5,0,0,30" NavigationUIVisibility="Hidden"/>
+            <Frame x:Name="PageContainer" JournalOwnership="Automatic" Margin="5,0,0,30" NavigationUIVisibility="Hidden"
+                   LoadCompleted="frame_LoadCompleted" DataContextChanged="frame_DataContextChanged"/>
         </ScrollViewer>
     </Grid>
 </Window>

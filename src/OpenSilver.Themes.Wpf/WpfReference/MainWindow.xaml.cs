@@ -58,25 +58,42 @@ namespace WpfReference
             PageContainer.Navigate(uri);
             ScrollViewer1.ScrollToVerticalOffset(0d);
         }
+
+        private void frame_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            UpdateFrameDataContext();
+        }
+        private void frame_LoadCompleted(object sender, NavigationEventArgs e)
+        {
+            UpdateFrameDataContext();
+        }
+        private void UpdateFrameDataContext()
+        {
+            var content = PageContainer.Content as FrameworkElement;
+            if (content == null)
+                return;
+            content.DataContext = PageContainer.DataContext;
+        }
+
     }
 
     public class DtCtx : INotifyPropertyChanged, INotifyDataErrorInfo
     {
-        public List<Person> People = Person.GetPeople();
-        public ObservableCollection<SalesData> ProductASales = SalesData.GetSalesA();
-        public ObservableCollection<SalesData> ProductBSales = SalesData.GetSalesB();
-        public ObservableCollection<SalesData> ProductCSales = SalesData.GetSalesC();
-        public ObservableCollection<SalesData> ProductDSales = SalesData.GetSalesD();
-        public ObservableCollection<SalesData> ProductESales = SalesData.GetSalesE();
-        public ObservableCollection<SalesData> ProductFSales = SalesData.GetSalesF();
-        public ObservableCollection<SalesData> ProductGSales = SalesData.GetSalesG();
-        public ObservableCollection<SalesData> ProductHSales = SalesData.GetSalesH();
-        public ObservableCollection<SalesData> ProductISales = SalesData.GetSalesI();
-        public ObservableCollection<SalesData> ProductJSales = SalesData.GetSalesJ();
-        public ObservableCollection<SalesData> ProductKSales = SalesData.GetSalesK();
-        public ObservableCollection<SalesData> ProductLSales = SalesData.GetSalesL();
-        public ObservableCollection<SalesData> ProductMSales = SalesData.GetSalesM();
-        public ObservableCollection<SalesData> ProductNSales = SalesData.GetSalesN();
+        public List<Person> People { get; } = Person.GetPeople();
+        public ObservableCollection<SalesData> ProductASales { get; } = SalesData.GetSalesA();
+        public ObservableCollection<SalesData> ProductBSales { get; } = SalesData.GetSalesB();
+        public ObservableCollection<SalesData> ProductCSales { get; } = SalesData.GetSalesC();
+        public ObservableCollection<SalesData> ProductDSales { get; } = SalesData.GetSalesD();
+        public ObservableCollection<SalesData> ProductESales { get; } = SalesData.GetSalesE();
+        public ObservableCollection<SalesData> ProductFSales { get; } = SalesData.GetSalesF();
+        public ObservableCollection<SalesData> ProductGSales { get; } = SalesData.GetSalesG();
+        public ObservableCollection<SalesData> ProductHSales { get; } = SalesData.GetSalesH();
+        public ObservableCollection<SalesData> ProductISales { get; } = SalesData.GetSalesI();
+        public ObservableCollection<SalesData> ProductJSales { get; } = SalesData.GetSalesJ();
+        public ObservableCollection<SalesData> ProductKSales { get; } = SalesData.GetSalesK();
+        public ObservableCollection<SalesData> ProductLSales { get; } = SalesData.GetSalesL();
+        public ObservableCollection<SalesData> ProductMSales { get; } = SalesData.GetSalesM();
+        public ObservableCollection<SalesData> ProductNSales { get; } = SalesData.GetSalesN();
 
         ObservableCollection<string> _names;
         public ObservableCollection<string> Names

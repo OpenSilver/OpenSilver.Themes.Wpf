@@ -96,6 +96,20 @@
             <ComboBoxItem Content="Item1" IsSelected="True" />
             <ComboBoxItem Content="Item2" />
         </ComboBox>
+        <ComboBox Canvas.Left="590" Canvas.Top="370" ItemsSource="{Binding People}" SelectedIndex="1">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Ellipse Width="10" Height="10" Fill="Green"/>
+                        <TextBlock Text="{Binding FirstName}" Grid.Column="1"/>
+                    </Grid>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
         <ComboBox Canvas.Left="490" Canvas.Top="410" MinWidth="66" Padding="6,4" FontSize="13" IsEnabled="False">
             <ComboBoxItem Content="Item1" IsSelected="True" />
             <ComboBoxItem Content="Item2" />
