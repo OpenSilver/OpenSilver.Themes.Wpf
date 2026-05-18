@@ -9,7 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="OpenSilver" Version="3.4.0-preview-2026-04-16-093540-542f63fa" />
+    <PackageReference Include="OpenSilver" Version="3.4.0-preview-2026-05-18-082305-e858bb1d" />
+    <PackageReference Include="OpenSilver.WpfCompat" Version="3.4.0-preview-2026-05-18-060510-988d894" />
   </ItemGroup>
 
   <ItemGroup>
