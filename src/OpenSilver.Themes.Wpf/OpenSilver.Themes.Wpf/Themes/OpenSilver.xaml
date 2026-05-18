@@ -2,34 +2,34 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!--Button-->
-    <Style x:Key="FocusVisual">
-        <Setter Property="Control.Template">
-            <Setter.Value>
-                <ControlTemplate>
-                    <Rectangle Margin="2" StrokeDashArray="1 2" Stroke="{DynamicResource Theme_SystemColors.ControlTextBrushKey}" SnapsToDevicePixels="true" StrokeThickness="1"/>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
+  <Style x:Key="FocusVisual">
+      <Setter Property="Control.Template">
+          <Setter.Value>
+              <ControlTemplate>
+                  <Rectangle Margin="2" StrokeDashArray="1 2" Stroke="{DynamicResource Theme_SystemColors.ControlTextBrushKey}" SnapsToDevicePixels="true" StrokeThickness="1"/>
+              </ControlTemplate>
+          </Setter.Value>
+      </Setter>
+  </Style>
 
-    <Style x:Key="WpfDefaultButtonStyle" TargetType="{x:Type Button}">
-        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
-        <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
-        <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.ControlTextBrushKey}"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="HorizontalContentAlignment" Value="Center"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="Padding" Value="1"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type Button}">
-                    <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true">
-                        <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                    </Border>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsDefaulted" Value="true">
-                            <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource Theme_SystemColors.HighlightBrushKey}"/>
+  <Style x:Key="WpfDefaultButtonStyle" TargetType="{x:Type Button}">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+    <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.ControlTextBrushKey}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Padding" Value="1"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true">
+            <ContentPresenter x:Name="contentPresenter" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsDefaulted" Value="true">
+              <Setter Property="BorderBrush" TargetName="border" Value="{DynamicResource Theme_SystemColors.HighlightBrushKey}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="true">
                             <Setter Property="Background" TargetName="border" Value="{StaticResource Button.MouseOver.Background}"/>
@@ -913,4 +913,231 @@
     </Style>
     <Style TargetType="TreeViewItem"
            BasedOn="{StaticResource WpfDefaultTreeViewItemStyle}" />
+
+  <!--ComboBoxItem-->
+  <!-- OpenSilver adaptation: replaced AncestorType bindings for HorizontalContentAlignment and
+       VerticalContentAlignment with hardcoded values. The original WPF bindings resolve through the
+       Popup's logical tree to the parent ComboBox, but OpenSilver's Popup is a separate visual tree
+       so ancestor bindings can't reach the ComboBox. -->
+  <Style x:Key="WpfDefaultComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
+    <Setter Property="SnapsToDevicePixels" Value="True"/>
+    <Setter Property="Padding" Value="4,1"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+          <Border x:Name="Bd" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="true">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Bd" Property="TextElement.Foreground" Value="{DynamicResource Theme_SystemColors.GrayTextBrushKey}"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{StaticResource ComboBoxItem.ItemsviewHover.Background}"/>
+              <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ComboBoxItem.ItemsviewHover.Border}"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{StaticResource ComboBoxItem.ItemsviewSelected.Background}"/>
+              <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ComboBoxItem.ItemsviewSelected.Border}"/>
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsSelected" Value="True"/>
+                <Condition Property="IsMouseOver" Value="True"/>
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Bd" Property="Background" Value="{StaticResource ComboBoxItem.ItemsviewSelectedHover.Background}"/>
+              <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource ComboBoxItem.ItemsviewSelectedHover.Border}"/>
+            </MultiTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="ComboBoxItem"
+           BasedOn="{StaticResource WpfDefaultComboBoxItemStyle}" />
+
+  <!--ComboBox-->
+  <!-- OpenSilver adaptation: removed SystemDropShadowChrome (not available), replaced
+       {x:Static SystemParameters/SystemColors} with Theme_ keys and hardcoded values,
+       removed editable mode template (Style.Triggers on IsEditable), removed
+       VirtualizingPanel.IsVirtualizingWhenGrouping MultiTrigger, ScrollViewer.PanningMode,
+       Stylus.IsFlicksEnabled, RenderOptions.ClearTypeHint (not available).
+       Otherwise uses the original WPF ControlTemplate.Triggers approach. -->
+
+  <Style x:Key="ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
+    <Setter Property="OverridesDefaultStyle" Value="true"/>
+    <Setter Property="IsTabStop" Value="false"/>
+    <Setter Property="Focusable" Value="false"/>
+    <Setter Property="ClickMode" Value="Press"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ToggleButton}">
+          <Border x:Name="templateRoot" SnapsToDevicePixels="true" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{StaticResource ComboBox.Static.Border}" Background="{StaticResource ComboBox.Static.Background}">
+            <Border x:Name="splitBorder" SnapsToDevicePixels="true" HorizontalAlignment="Right" Width="18" BorderThickness="1" BorderBrush="Transparent" Margin="0">
+              <Path x:Name="Arrow" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{StaticResource ComboBox.Static.Glyph}" Data="F1 M 0,0 L 2.667,2.66665 L 5.3334,0 L 5.3334,-1.78168 L 2.6667,0.88501 L0,-1.78168 L0,0 Z" Margin="0"/>
+            </Border>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="true">
+              <Setter TargetName="Arrow" Property="Fill" Value="#FF000000"/>
+              <Setter TargetName="templateRoot" Property="Background" Value="{StaticResource ComboBox.MouseOver.Background}"/>
+              <Setter TargetName="templateRoot" Property="BorderBrush" Value="{StaticResource ComboBox.MouseOver.Border}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="true">
+              <Setter TargetName="Arrow" Property="Fill" Value="#FF000000"/>
+              <Setter TargetName="templateRoot" Property="Background" Value="{StaticResource ComboBox.Pressed.Background}"/>
+              <Setter TargetName="templateRoot" Property="BorderBrush" Value="{StaticResource ComboBox.Pressed.Border}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="false">
+              <Setter TargetName="Arrow" Property="Fill" Value="{StaticResource ComboBox.Disabled.Glyph}"/>
+              <Setter TargetName="templateRoot" Property="Background" Value="{StaticResource ComboBox.Disabled.Background}"/>
+              <Setter TargetName="templateRoot" Property="BorderBrush" Value="{StaticResource ComboBox.Disabled.Border}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- OpenSilver adaptation: explicit ItemContainerStyle needed because ComboBoxItem does not
+       override DefaultStyleKey (inherits ListBoxItem's), so implicit ComboBoxItem styles aren't applied.
+       Adding DefaultStyleKeyProperty.OverrideMetadata in OpenSilver's ComboBoxItem would be the proper fix. -->
+  <Style x:Key="WpfDefaultComboBoxStyle" TargetType="{x:Type ComboBox}">
+    <Setter Property="UseWpfBehavior" Value="True"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+    <Setter Property="Background" Value="{StaticResource ComboBox.Static.Background}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource ComboBox.Static.Border}"/>
+    <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.ControlTextBrushKey}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+    <Setter Property="Padding" Value="6,3,5,3"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    <Setter Property="ScrollViewer.CanContentScroll" Value="true"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ComboBox}">
+          <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition MinWidth="18" Width="0"/>
+            </Grid.ColumnDefinitions>
+            <Popup x:Name="Popup" Placement="Bottom" Grid.ColumnSpan="2" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
+              <Border x:Name="DropDownBorder" BorderBrush="{DynamicResource Theme_SystemColors.WindowFrameBrushKey}" Background="{DynamicResource Theme_SystemColors.WindowBrushKey}" BorderThickness="1" MaxHeight="{TemplateBinding MaxDropDownHeight}" MinWidth="{Binding ActualWidth, ElementName=templateRoot}">
+                <Border.Effect>
+                  <DropShadowEffect ShadowDepth="2" Direction="315" Opacity="0.3" BlurRadius="4"/>
+                </Border.Effect>
+                <ScrollViewer x:Name="ScrollViewer" BorderThickness="0" Padding="0">
+                  <ItemsPresenter x:Name="ItemsPresenter" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                </ScrollViewer>
+              </Border>
+            </Popup>
+            <ToggleButton x:Name="DropDownToggle" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxToggleButton}" Grid.ColumnSpan="2"/>
+            <!-- OpenSilver adaptation: removed Content="{TemplateBinding SelectionBoxItem}" and
+                 ContentTemplateSelector (not available). OpenSilver populates this ContentPresenter
+                 internally by its name "ContentPresenter". -->
+            <ContentPresenter x:Name="ContentPresenter" ContentTemplate="{TemplateBinding ItemTemplate}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="HasItems" Value="false">
+              <Setter Property="Height" TargetName="DropDownBorder" Value="95"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="false">
+              <Setter TargetName="ContentPresenter" Property="Opacity" Value="0.56"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="ComboBox"
+           BasedOn="{StaticResource WpfDefaultComboBoxStyle}" />
+
+  <!--ToolTip-->
+  <!-- OpenSilver adaptation: removed SystemFonts.*Key DynamicResource setters (SystemFonts not available),
+       HasDropShadow setter, RenderOptions.ClearTypeHint setter (types not available) -->
+  <Style x:Key="WpfDefaultToolTipStyle" TargetType="ToolTip">
+    <Setter Property="Background" Value="{StaticResource ToolTip.Static.Background}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource ToolTip.Static.Border}"/>
+    <Setter Property="Foreground" Value="{StaticResource ToolTip.Static.Foreground}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="6,4"/>
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="SnapsToDevicePixels" Value="true"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToolTip">
+          <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="ToolTip"
+           BasedOn="{StaticResource WpfDefaultToolTipStyle}" />
+
+  <!--ProgressBar-->
+  <!-- OpenSilver adaptation: removed LayoutTransform trigger for vertical orientation (not available).
+       Uses the Modern theme's named-element pattern (ProgressBarIndicator, DeterminateRoot, etc.)
+       for OpenSilver compatibility, with Aero2 colors. -->
+  <Style x:Key="WpfDefaultProgressBarStyle" TargetType="ProgressBar">
+    <Setter Property="Foreground" Value="{StaticResource ProgressBar.Progress}"/>
+    <Setter Property="Background" Value="{StaticResource ProgressBar.Background}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource ProgressBar.Border}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Maximum" Value="100"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ProgressBar">
+          <Grid x:Name="Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Determinate"/>
+                <VisualState x:Name="Indeterminate">
+                  <Storyboard RepeatBehavior="Forever">
+                    <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="IndeterminateRoot" Storyboard.TargetProperty="Visibility">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Visible</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                    <ObjectAnimationUsingKeyFrames Duration="0" Storyboard.TargetName="DeterminateRoot" Storyboard.TargetProperty="Visibility">
+                      <DiscreteObjectKeyFrame KeyTime="0">
+                        <DiscreteObjectKeyFrame.Value>
+                          <Visibility>Collapsed</Visibility>
+                        </DiscreteObjectKeyFrame.Value>
+                      </DiscreteObjectKeyFrame>
+                    </ObjectAnimationUsingKeyFrames>
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}"/>
+            <Grid x:Name="DeterminateRoot">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition/>
+              </Grid.ColumnDefinitions>
+              <Border x:Name="ProgressBarIndicator" Background="{TemplateBinding Foreground}" Margin="1"/>
+            </Grid>
+            <Grid x:Name="IndeterminateRoot" Visibility="Collapsed">
+              <Rectangle Margin="1" Fill="{TemplateBinding Foreground}" Opacity="0.7"/>
+            </Grid>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="ProgressBar"
+           BasedOn="{StaticResource WpfDefaultProgressBarStyle}" />
 </ResourceDictionary>

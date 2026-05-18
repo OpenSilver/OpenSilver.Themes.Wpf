@@ -16,6 +16,7 @@
     <SolidColorBrush x:Key="Theme_SystemColors.ControlTextBrushKey" Color="#FF000000"/>
     <SolidColorBrush x:Key="Theme_SystemColors.HighlightBrushKey" Color="#FF0078D7"/>
     <SolidColorBrush x:Key="Theme_SystemColors.WindowBrushKey" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Theme_SystemColors.WindowFrameBrushKey" Color="#FF646464"/>
 
     <!-- Shared ButtonBase brushes (used by Button, ToggleButton, RepeatButton) -->
     <SolidColorBrush x:Key="Button.Static.Background" Color="#FFDDDDDD"/>
@@ -111,5 +112,38 @@
     <SolidColorBrush x:Key="TreeViewItem.TreeArrow.MouseOver.Fill" Color="#FFCCEEFB"/>
     <SolidColorBrush x:Key="TreeViewItem.TreeArrow.MouseOver.Checked.Stroke" Color="#FF1CC4F7"/>
     <SolidColorBrush x:Key="TreeViewItem.TreeArrow.MouseOver.Checked.Fill" Color="#FF82DFFB"/>
+
+    <!-- ComboBoxItem brushes (same hover/selection colors as ListBoxItem) -->
+    <SolidColorBrush x:Key="ComboBoxItem.ItemsviewHover.Background" Color="#1F26A0DA"/>
+    <SolidColorBrush x:Key="ComboBoxItem.ItemsviewHover.Border" Color="#A826A0DA"/>
+    <SolidColorBrush x:Key="ComboBoxItem.ItemsviewSelected.Background" Color="#3D26A0DA"/>
+    <SolidColorBrush x:Key="ComboBoxItem.ItemsviewSelected.Border" Color="#FF26A0DA"/>
+    <SolidColorBrush x:Key="ComboBoxItem.ItemsviewSelectedHover.Background" Color="#2E0080FF"/>
+    <SolidColorBrush x:Key="ComboBoxItem.ItemsviewSelectedHover.Border" Color="#99006CD9"/>
+    <SolidColorBrush x:Key="ComboBoxItem.ItemsviewSelectedNoFocus.Background" Color="#3DDADADA"/>
+    <SolidColorBrush x:Key="ComboBoxItem.ItemsviewSelectedNoFocus.Border" Color="#FFDADADA"/>
+    <SolidColorBrush x:Key="ComboBoxItem.ItemsviewFocus.Border" Color="#FF26A0DA"/>
+
+    <!-- ComboBox brushes -->
+    <SolidColorBrush x:Key="ComboBox.Static.Background" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="ComboBox.Static.Border" Color="#FFACACAC"/>
+    <SolidColorBrush x:Key="ComboBox.Static.Glyph" Color="#FF606060"/>
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Background" Color="#FFECF4FC"/>
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Border" Color="#FF7EB4EA"/>
+    <SolidColorBrush x:Key="ComboBox.Pressed.Background" Color="#FFDAECFC"/>
+    <SolidColorBrush x:Key="ComboBox.Pressed.Border" Color="#FF569DE5"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Background" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Border" Color="#FFD9D9D9"/>
+    <SolidColorBrush x:Key="ComboBox.Disabled.Glyph" Color="#FFBFBFBF"/>
+
+    <!-- ToolTip brushes -->
+    <SolidColorBrush x:Key="ToolTip.Static.Background" Color="#FFF1F2F7"/>
+    <SolidColorBrush x:Key="ToolTip.Static.Border" Color="#FF767676"/>
+    <SolidColorBrush x:Key="ToolTip.Static.Foreground" Color="#FF575757"/>
+
+    <!-- ProgressBar brushes -->
+    <SolidColorBrush x:Key="ProgressBar.Progress" Color="#FF06B025"/>
+    <SolidColorBrush x:Key="ProgressBar.Background" Color="#FFE6E6E6"/>
+    <SolidColorBrush x:Key="ProgressBar.Border" Color="#FFBCBCBC"/>
 
 </ResourceDictionary>

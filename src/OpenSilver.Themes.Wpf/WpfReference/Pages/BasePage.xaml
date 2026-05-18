@@ -92,14 +92,14 @@
             <ListBoxItem Content="Item5" />
             <ListBoxItem Content="Item6" />
         </ListBox>
-        <!--<ComboBox Canvas.Left="490" Canvas.Top="370" MinWidth="66" Padding="6,4" FontSize="13">
+        <ComboBox Canvas.Left="490" Canvas.Top="370" MinWidth="66" Padding="6,4" FontSize="13">
             <ComboBoxItem Content="Item1" IsSelected="True" />
             <ComboBoxItem Content="Item2" />
         </ComboBox>
         <ComboBox Canvas.Left="490" Canvas.Top="410" MinWidth="66" Padding="6,4" FontSize="13" IsEnabled="False">
             <ComboBoxItem Content="Item1" IsSelected="True" />
             <ComboBoxItem Content="Item2" />
-        </ComboBox>-->
+        </ComboBox>
         <TreeView Canvas.Left="53" Canvas.Top="520" FontSize="13">
             <TreeViewItem Header="Root" IsExpanded="True">
                 <TreeViewItem Header="Child 1" IsExpanded="True">
@@ -250,10 +250,10 @@
         <Frame Canvas.Left="781" Canvas.Top="1000" MinHeight="100" MinWidth="100" Content="Use the Frame control to navigate" BorderBrush="#FF808080" BorderThickness="1" />
 
 
-        --><!--<BusyIndicator Canvas.Left="379" Canvas.Top="1088" IsBusy="True" />--><!--
+        <BusyIndicator Canvas.Left="379" Canvas.Top="1088" IsBusy="True" />-->
 
 
-        <TreeMap Canvas.Left="56" Canvas.Top="1688" Width="304" Height="200" ItemsSource="{Binding People}">
+        <!--<TreeMap Canvas.Left="56" Canvas.Top="1688" Width="304" Height="200" ItemsSource="{Binding People}">
             <TreeMap.ItemDefinition>
                 <TreeMapItemDefinition ValuePath="Quantity">
                     <DataTemplate>
@@ -266,10 +266,10 @@
         </TreeMap>
 
         <TreeMap Canvas.Left="400" Canvas.Top="1688" Width="304" Height="200" ItemsSource="{Binding People}" >
-        </TreeMap>
+        </TreeMap>-->
         <Thumb Canvas.Left="72" Canvas.Top="1976" Width="32" Height="16" DragDelta="Thumb_DragDelta" />
         <ProgressBar  Value="{Binding ProgressValue}" Canvas.Left="72" Canvas.Top="2008"  HorizontalAlignment="Left" VerticalAlignment="Top" MinHeight="8"  MinWidth="100" Minimum="1" Maximum="100" Width="96" />
-        <ValidationSummary Canvas.Left="264" Canvas.Top="1976" Width="240" Height="80">
+        <!--<ValidationSummary Canvas.Left="264" Canvas.Top="1976" Width="240" Height="80">
             <ValidationSummary.Errors>
                 <ValidationSummaryItem Message="Name is required." />
                 <ValidationSummaryItem Message="Age must be a positive number." />
