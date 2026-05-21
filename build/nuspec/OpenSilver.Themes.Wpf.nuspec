@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <license type="expression">MIT</license>
     <description>Styles for controls with a more Wpf look in OpenSilver.</description>
-    <copyright>Copyright (c) 2025, Userware. All rights reserved.</copyright>
+    <copyright>Copyright (c) 2026, Userware. All rights reserved.</copyright>
     <tags>opensilver silverlight wpf webassembly csharp xaml wasm dotnet .net C# javascript html html5 blazor mono Wpf theme styles</tags>
     <icon>images\icon.png</icon>
     <dependencies>

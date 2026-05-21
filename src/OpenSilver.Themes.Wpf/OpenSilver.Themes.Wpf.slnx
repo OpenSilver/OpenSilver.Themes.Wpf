@@ -5,5 +5,12 @@
     <Project Path="WpfThemeTest/WpfThemeTest.Simulator/WpfThemeTest.Simulator.csproj" />
     <Project Path="WpfThemeTest/WpfThemeTest/WpfThemeTest.csproj" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="../../.github/workflows/build-package.yml" />
+    <File Path="../../.gitignore" />
+    <File Path="../../build/Build_NuGet.bat" />
+    <File Path="../../build/nuspec/OpenSilver.Themes.Wpf.nuspec" />
+    <File Path="NuGet.Config" />
+  </Folder>
   <Project Path="OpenSilver.Themes.Wpf/OpenSilver.Themes.Wpf.csproj" />
 </Solution>
