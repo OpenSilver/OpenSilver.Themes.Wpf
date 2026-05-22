@@ -34,6 +34,7 @@
                 <ContextMenu HorizontalAlignment="Center" VerticalAlignment="Center">
                     <MenuItem Header="Item1" />
                     <MenuItem Header="Item2" />
+                    <Separator/>
                     <MenuItem Header="Item3" />
                     <MenuItem Header="Item4" />
                 </ContextMenu>
@@ -63,12 +64,12 @@
         <RadioButton Canvas.Left="280" Canvas.Top="210" Content="RadioButton" FontSize="13" GroupName="disabled" IsChecked="True" IsEnabled="False"/>
         <RadioButton Canvas.Left="390" Canvas.Top="210" Content="RadioButton" FontSize="13" GroupName="disabled" IsEnabled="False"/>
 
-        <!--<DatePicker Canvas.Left="57" Canvas.Top="254" FontSize="13" />
+        <DatePicker Canvas.Left="57" Canvas.Top="254" FontSize="13" />
         <DatePicker Canvas.Left="197" Canvas.Top="254" FontSize="13" IsEnabled="False"/>
-        <TimePicker Canvas.Left="356" Canvas.Top="253" FontSize="13"    />
-        <TimePicker Canvas.Left="500" Canvas.Top="253" FontSize="13" IsEnabled="False"/>
+        <!--<TimePicker Canvas.Left="356" Canvas.Top="253" FontSize="13"    />
+        <TimePicker Canvas.Left="500" Canvas.Top="253" FontSize="13" IsEnabled="False"/>-->
         <Calendar x:Name="EnabledCalendar" Canvas.Left="640" Canvas.Top="254" SelectionMode="MultipleRange" />
-        <Calendar Canvas.Left="947" Canvas.Top="254" SelectionMode="MultipleRange" SelectedDate="{Binding ElementName=EnabledCalendar, Path=SelectedDate}" IsEnabled="False"/>-->
+        <Calendar Canvas.Left="947" Canvas.Top="254" SelectionMode="MultipleRange" SelectedDate="{Binding ElementName=EnabledCalendar, Path=SelectedDate}" IsEnabled="False"/>
         <Slider x:Name="ValueSlider" Canvas.Left="64" Canvas.Top="300" MinWidth="60" />
         <Slider x:Name="VerticalValueSlider" Canvas.Left="164" Canvas.Top="300" MinHeight="60" Orientation="Vertical"/>
 
@@ -152,7 +153,7 @@
         <DataPager Canvas.Left="53" Canvas.Top="950" DisplayMode="FirstLastPreviousNextNumeric"/>
         <DataPager Canvas.Left="53" Canvas.Top="980" DisplayMode="Numeric"/>
         <DataPager Canvas.Left="53" Canvas.Top="1010" DisplayMode="PreviousNext"/>
-        <DataPager Canvas.Left="53" Canvas.Top="1040" DisplayMode="PreviousNextNumeric"/>
+        <DataPager Canvas.Left="53" Canvas.Top="1040" DisplayMode="PreviousNextNumeric"/> -->
         <TabControl Canvas.Left="53" Canvas.Top="1070" MinHeight="70">
             <TabItem Header="TabItem1">
                 <RadioButton Content="Content1"/>
@@ -217,7 +218,7 @@
                 <RadioButton Content="Content2"/>
             </TabItem>
         </TabControl>
-        <Expander  Canvas.Left="53" Canvas.Top="1260" Header="Expander" Content="Content" IsExpanded="True" />
+        <!-- <Expander  Canvas.Left="53" Canvas.Top="1260" Header="Expander" Content="Content" IsExpanded="True" />
         <Expander  Canvas.Left="150" Canvas.Top="1260" Header="Expander" Content="Content" IsExpanded="True" IsEnabled="False"/>
         <Expander  Canvas.Left="270" Canvas.Top="1260" Header="Expander" Content="Content" ExpandDirection="Up" IsExpanded="True" />
         <Expander  Canvas.Left="370" Canvas.Top="1260" Header="Expander" Content="Content" ExpandDirection="Up" IsExpanded="True" IsEnabled="False"/>
