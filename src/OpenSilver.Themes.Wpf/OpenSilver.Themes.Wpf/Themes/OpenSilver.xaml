@@ -1009,7 +1009,7 @@
        override DefaultStyleKey (inherits ListBoxItem's), so implicit ComboBoxItem styles aren't applied.
        Adding DefaultStyleKeyProperty.OverrideMetadata in OpenSilver's ComboBoxItem would be the proper fix. -->
   <Style x:Key="WpfDefaultComboBoxStyle" TargetType="{x:Type ComboBox}">
-    <Setter Property="UseWpfBehavior" Value="True"/>
+    <!--<Setter Property="UseWpfBehavior" Value="True"/>-->
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
     <Setter Property="Background" Value="{StaticResource ComboBox.Static.Background}"/>
     <Setter Property="BorderBrush" Value="{StaticResource ComboBox.Static.Border}"/>
