@@ -16,6 +16,7 @@
             <Button Content="Alignments page" Click="ButtonAlignmentsPage_Click"/>
             <Button Content="Default Controls page" Click="ButtonDefaultControlsPage_Click"/>
             <Button Content="DataGrid page" Click="ButtonDataGridPage_Click"/>
+            <Button Content="WPF Controls page" Click="ButtonWpfControlsPage_Click"/>
         </StackPanel>
         <ScrollViewer x:Name="ScrollViewer1" VerticalScrollBarVisibility="Auto" Grid.Row="1">
             <Frame x:Name="PageContainer" JournalOwnership="Automatic" Margin="5,0,0,30" NavigationUIVisibility="Hidden"

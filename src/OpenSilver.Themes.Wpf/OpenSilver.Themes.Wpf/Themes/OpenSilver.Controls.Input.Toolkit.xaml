@@ -1,3 +1,12 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Skipped controls (Silverlight Toolkit-only, no WPF Aero2 equivalent):
+         - TimePicker / ListTimePickerPopup : Silverlight Toolkit time selection controls.
+         - TimeUpDown : Silverlight Toolkit time spinner.
+         - DomainUpDown : Silverlight Toolkit domain value spinner.
+         - NumericUpDown : Silverlight Toolkit numeric spinner.
+         - ButtonSpinner : Silverlight Toolkit base spinner control.
+         - Rating / RatingItem : Silverlight Toolkit star rating control. -->
+
 </ResourceDictionary>

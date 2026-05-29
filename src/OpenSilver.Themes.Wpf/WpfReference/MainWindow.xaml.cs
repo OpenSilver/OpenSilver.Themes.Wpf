@@ -52,6 +52,11 @@ namespace WpfReference
             NavigateToPage("DataGridPage");
         }
 
+        private void ButtonWpfControlsPage_Click(object sender, RoutedEventArgs e)
+        {
+            NavigateToPage("WpfControlsPage");
+        }
+
         void NavigateToPage(string pageName)
         {
             Uri uri = new Uri($"Pages/{pageName}.xaml", UriKind.Relative);

@@ -217,7 +217,7 @@
                 <RadioButton Content="Content2"/>
             </TabItem>
         </TabControl>
-        <!-- <Expander  Canvas.Left="53" Canvas.Top="1260" Header="Expander" Content="Content" IsExpanded="True" />
+        <Expander  Canvas.Left="53" Canvas.Top="1260" Header="Expander" Content="Content" IsExpanded="True" />
         <Expander  Canvas.Left="150" Canvas.Top="1260" Header="Expander" Content="Content" IsExpanded="True" IsEnabled="False"/>
         <Expander  Canvas.Left="270" Canvas.Top="1260" Header="Expander" Content="Content" ExpandDirection="Up" IsExpanded="True" />
         <Expander  Canvas.Left="370" Canvas.Top="1260" Header="Expander" Content="Content" ExpandDirection="Up" IsExpanded="True" IsEnabled="False"/>
@@ -225,7 +225,7 @@
         <Expander  Canvas.Left="630" Canvas.Top="1260" Header="Expander" Content="Content" ExpandDirection="Left" IsExpanded="True" IsEnabled="False"/>
         <Expander  Canvas.Left="800" Canvas.Top="1260" Header="Expander" Content="Content" ExpandDirection="Right" IsExpanded="True" />
         <Expander  Canvas.Left="940" Canvas.Top="1260" Header="Expander" Content="Content" ExpandDirection="Right" IsExpanded="True" IsEnabled="False"/>
-
+<!--
         <Accordion Canvas.Left="48" Canvas.Top="1408">
             <AccordionItem Header="Item1" IsSelected="True" Content="Content" />
             <AccordionItem Header="Item2" Content="Content" />

@@ -25,6 +25,7 @@
 
             <Button Content="Charts (points) page" Click="ButtonChartsPointSeriesPage_Click"/>
             <Button Content="Charts (bars) page" Click="ButtonChartsPage_Click"/>
+            <Button Content="WPF Controls page" Click="ButtonWpfControlsPage_Click"/>
         </StackPanel>
         <ScrollViewer x:Name="ScrollViewer1" VerticalScrollBarVisibility="Auto" Grid.Row="1">
             <Frame x:Name="PageContainer" JournalOwnership="Automatic" Margin="5,0,0,30" HorizontalContentAlignment="Stretch">

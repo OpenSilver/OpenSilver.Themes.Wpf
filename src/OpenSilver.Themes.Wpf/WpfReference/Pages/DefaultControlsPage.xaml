@@ -59,9 +59,9 @@
         <!--<Accordion Margin="584,392,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="160" Height="120">
             <AccordionItem Header="Item1" IsSelected="True" Content="Content" />
             <AccordionItem Header="Item2" Content="Content" />
-        </Accordion>
+        </Accordion>-->
         <Expander Margin="760,392,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="160" Height="72" Header="Expander" Content="Content" IsExpanded="True" />
-        <AutoCompleteBox Margin="952,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Height="32" FontSize="13" />-->
+        <!--<AutoCompleteBox Margin="952,8,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Height="32" FontSize="13" />-->
         <Calendar Margin="760,48,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" />
     </Grid>
 

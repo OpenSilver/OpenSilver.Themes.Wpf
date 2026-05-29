@@ -34,10 +34,5 @@ namespace WpfThemeTest.Pages
             Canvas.SetTop(thumb, top);
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            Random r = new Random();
-            TestCD.Width = new GridLength(100d * r.NextDouble());
-        }
     }
 }

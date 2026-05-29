@@ -5,6 +5,21 @@
        - ChildWindow : OpenSilver-specific modal dialog. Could be styled to resemble a WPF Window.
        - HyperlinkButton : OpenSilver-specific. WPF uses Hyperlink (inline) or styled Button instead. -->
 
+  <!-- ContentControl -->
+  <!-- OpenSilver defaults HorizontalContentAlignment/VerticalContentAlignment to Center;
+       WPF defaults to Left/Top. This style aligns with WPF behavior. -->
+  <Style TargetType="ContentControl">
+    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+    <Setter Property="VerticalContentAlignment" Value="Top"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContentControl">
+          <ContentPresenter/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <!--Button-->
   <Style x:Key="FocusVisual">
       <Setter Property="Control.Template">
@@ -1014,6 +1029,7 @@
   </Style>
 
   <Style x:Key="WpfDefaultComboBoxStyle" TargetType="{x:Type ComboBox}">
+    <Setter Property="UseWpfBehavior" Value="True"/>
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
     <Setter Property="Background" Value="{StaticResource ComboBox.Static.Background}"/>
     <Setter Property="BorderBrush" Value="{StaticResource ComboBox.Static.Border}"/>
@@ -1032,28 +1048,28 @@
               <ColumnDefinition Width="*"/>
               <ColumnDefinition MinWidth="18" Width="0"/>
             </Grid.ColumnDefinitions>
-            <Popup x:Name="Popup" Placement="Bottom" Grid.ColumnSpan="2" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
+            <Popup x:Name="PART_Popup" Placement="Bottom" Grid.ColumnSpan="2" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}">
               <Border x:Name="DropDownBorder" BorderBrush="{DynamicResource Theme_SystemColors.WindowFrameBrushKey}" Background="{DynamicResource Theme_SystemColors.WindowBrushKey}" BorderThickness="1" MaxHeight="{TemplateBinding MaxDropDownHeight}" MinWidth="{Binding ActualWidth, ElementName=templateRoot}">
                 <Border.Effect>
                   <DropShadowEffect ShadowDepth="2" Direction="315" Opacity="0.3" BlurRadius="4"/>
                 </Border.Effect>
-                <ScrollViewer x:Name="ScrollViewer" BorderThickness="0" Padding="0">
+                <ScrollViewer x:Name="DropDownScrollViewer" BorderThickness="0" Padding="0">
                   <ItemsPresenter x:Name="ItemsPresenter" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
                 </ScrollViewer>
               </Border>
             </Popup>
-            <ToggleButton x:Name="DropDownToggle" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxToggleButton}" Grid.ColumnSpan="2"/>
+            <ToggleButton x:Name="toggleButton" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxToggleButton}" Grid.ColumnSpan="2"/>
             <!-- OpenSilver adaptation: removed Content="{TemplateBinding SelectionBoxItem}" and
                  ContentTemplateSelector (not available). OpenSilver populates this ContentPresenter
                  internally by its name "ContentPresenter". -->
-            <ContentPresenter x:Name="ContentPresenter" ContentTemplate="{TemplateBinding ItemTemplate}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            <ContentPresenter x:Name="contentPresenter" ContentTemplate="{TemplateBinding ItemTemplate}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="HasItems" Value="false">
               <Setter Property="Height" TargetName="DropDownBorder" Value="95"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
-              <Setter TargetName="ContentPresenter" Property="Opacity" Value="0.56"/>
+              <Setter TargetName="contentPresenter" Property="Opacity" Value="0.56"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
