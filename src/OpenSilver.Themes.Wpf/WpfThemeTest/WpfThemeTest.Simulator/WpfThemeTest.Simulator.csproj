@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="OpenSilver.Simulator" Version="3.4.0-preview-2026-05-18-082305-e858bb1d" />
+    <PackageReference Include="OpenSilver.Simulator" Version="3.4.0-preview-2026-05-29-223908-24f859e5" />
   </ItemGroup>
 
   <ItemGroup>
