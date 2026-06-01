@@ -623,6 +623,8 @@
         <Setter Property="Padding" Value="1"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        <!-- Workaround to make ScrollViewer always hit-testable, as in WPF -->
+        <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ScrollViewer">
