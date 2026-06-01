@@ -1029,7 +1029,7 @@
   </Style>
 
   <Style x:Key="WpfDefaultComboBoxStyle" TargetType="{x:Type ComboBox}">
-    <Setter Property="UseWpfBehavior" Value="True"/>
+    <!--<Setter Property="UseWpfBehavior" Value="True"/>-->
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
     <Setter Property="Background" Value="{StaticResource ComboBox.Static.Background}"/>
     <Setter Property="BorderBrush" Value="{StaticResource ComboBox.Static.Border}"/>
@@ -1108,7 +1108,7 @@
   <!-- OpenSilver adaptation: uses UseWpfBehavior=True to switch to WPF-style PART_ template parts
        and indeterminate animation. Removed LayoutTransform trigger for vertical Orientation (not available). -->
   <Style x:Key="WpfDefaultProgressBarStyle" TargetType="{x:Type ProgressBar}">
-    <Setter Property="UseWpfBehavior" Value="True"/>
+    <!--<Setter Property="UseWpfBehavior" Value="True"/>-->
     <Setter Property="Foreground" Value="{StaticResource ProgressBar.Progress}"/>
     <Setter Property="Background" Value="{StaticResource ProgressBar.Background}"/>
     <Setter Property="BorderBrush" Value="{StaticResource ProgressBar.Border}"/>

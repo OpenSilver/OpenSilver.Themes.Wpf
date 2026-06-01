@@ -10,7 +10,7 @@
     <!-- DatePicker -->
     <Style x:Key="WpfDefaultDatePickerStyle" TargetType="controls:DatePicker">
         <Setter Property="Foreground" Value="#FF333333" />
-        <Setter Property="UseWpfBehavior" Value="True" />
+        <!--<Setter Property="UseWpfBehavior" Value="True" />-->
         <Setter Property="IsTodayHighlighted" Value="True" />
         <Setter Property="SelectedDateFormat" Value="Short" />
         <Setter Property="Background" Value="Transparent" />
@@ -161,9 +161,9 @@
                                     Focusable="False" 
                                     VerticalAlignment="Top"
                                     HorizontalAlignment="Left" />
+													<!-- Need to set UseWpfBehavior="True" -->
                             <DatePickerTextBox x:Name="PART_TextBox" 
-                                Grid.Row="0" Grid.Column="0" 
-                                UseWpfBehavior="True"
+                                Grid.Row="0" Grid.Column="0"                                 
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 Focusable="{TemplateBinding Focusable}" />
@@ -200,7 +200,7 @@
 
     <!-- DatePickerTextBox -->
     <Style x:Key="WpfDefaultDatePickerTextBoxStyle" TargetType="DatePickerTextBox">
-        <Setter Property="UseWpfBehavior" Value="True" />
+        <!--<Setter Property="UseWpfBehavior" Value="True" />-->
         <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.WindowTextBrushKey}" />
         <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.WindowBrushKey}" />
         <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
@@ -532,7 +532,7 @@
 
     <!-- CalendarItem -->
     <Style x:Key="WpfDefaultCalendarItemStyle" TargetType="CalendarItem">
-        <Setter Property="UseWpfBehavior" Value="True" />
+        <!--<Setter Property="UseWpfBehavior" Value="True" />-->
         <Setter Property="Margin" Value="0,3,0,3" />
         <Setter Property="Template">
             <Setter.Value>
@@ -767,7 +767,7 @@
 
     <!-- Calendar -->
     <Style x:Key="WpfDefaultCalendarStyle" TargetType="controls:Calendar">
-        <Setter Property="UseWpfBehavior" Value="True" />
+        <!--<Setter Property="UseWpfBehavior" Value="True" />-->
         <Setter Property="Foreground" Value="#FF333333" />
         <Setter Property="Background">
             <Setter.Value>
