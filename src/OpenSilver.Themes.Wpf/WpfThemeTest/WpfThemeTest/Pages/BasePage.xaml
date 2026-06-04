@@ -142,10 +142,10 @@
             <TextBlock Text="Item 1" />
             <TextBlock Text="Item 2" />
             <TextBlock Text="Item 3" />
-        </ItemsControl>
+        </ItemsControl>-->
         <DataGrid Canvas.Left="58" Canvas.Top="715" ItemsSource="{Binding People}" Height="150" />
         <DataGrid Canvas.Left="400" Canvas.Top="715" ItemsSource="{Binding People}" Height="150" IsEnabled="False"/>
-        <DataForm Canvas.Left="760" Canvas.Top="715" ItemsSource="{Binding People}" Header="Person"/>
+        <!--<DataForm Canvas.Left="760" Canvas.Top="715" ItemsSource="{Binding People}" Header="Person"/>
         <DataForm Canvas.Left="1000" Canvas.Top="715" ItemsSource="{Binding People}" Header="Person" IsEnabled="False"/>
         <DataPager Canvas.Left="53" Canvas.Top="890" DisplayMode="FirstLastNumeric"/>
         <DataPager Canvas.Left="53" Canvas.Top="920" DisplayMode="FirstLastPreviousNext"/>

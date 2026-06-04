@@ -41,9 +41,9 @@
             <TextBlock Text="Item 2" />
             <TextBlock Text="Item 3" />
         </ItemsControl>
-        <DataForm Margin="8,208,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="248" Height="296" ItemsSource="{Binding SampleData.Employees}" />
+        <DataForm Margin="8,208,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="248" Height="296" ItemsSource="{Binding SampleData.Employees}" />-->
         <DataGrid ItemsSource="{Binding SampleData.Employees}" Margin="264,208,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="480" Height="176" />
-        <DataPager Margin="264,392,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="240" Height="40" DisplayMode="FirstLastPreviousNext" />-->
+        <!--<DataPager Margin="264,392,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="240" Height="40" DisplayMode="FirstLastPreviousNext" />-->
         <TabControl Margin="368,48,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="240" Height="160">
             <TabItem Header="TabItem1">
                 <Grid>

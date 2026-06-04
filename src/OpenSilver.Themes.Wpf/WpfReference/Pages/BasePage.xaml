@@ -143,10 +143,10 @@
             <TextBlock Text="Item 1" />
             <TextBlock Text="Item 2" />
             <TextBlock Text="Item 3" />
-        </ItemsControl>
+        </ItemsControl>-->
         <DataGrid Canvas.Left="58" Canvas.Top="715" ItemsSource="{Binding People}" Height="150" />
         <DataGrid Canvas.Left="400" Canvas.Top="715" ItemsSource="{Binding People}" Height="150" IsEnabled="False"/>
-        <DataForm Canvas.Left="760" Canvas.Top="715" ItemsSource="{Binding People}" Header="Person"/>
+        <!--<DataForm Canvas.Left="760" Canvas.Top="715" ItemsSource="{Binding People}" Header="Person"/>
         <DataForm Canvas.Left="1000" Canvas.Top="715" ItemsSource="{Binding People}" Header="Person" IsEnabled="False"/>
         <DataPager Canvas.Left="53" Canvas.Top="890" DisplayMode="FirstLastNumeric"/>
         <DataPager Canvas.Left="53" Canvas.Top="920" DisplayMode="FirstLastPreviousNext"/>
@@ -260,13 +260,11 @@
             <AccordionItem Header="Item2" Content="Content" />
         </Accordion>
 
-        <ChildWindow Canvas.Left="56" Canvas.Top="1504" Title="Title" Content="ChildWindow" Width="304" Height="152" />
-
-        <Frame Canvas.Left="781" Canvas.Top="1000" MinHeight="100" MinWidth="100" Content="Use the Frame control to navigate" BorderBrush="#FF808080" BorderThickness="1" />
-
-
         <BusyIndicator Canvas.Left="379" Canvas.Top="1088" IsBusy="True" />-->
 
+        <!--<Window Canvas.Left="56" Canvas.Top="1504" Title="Title" Content="ChildWindow" Width="304" Height="152" />-->
+      <!--Using a Button to show the Window since Wpf won't allow a Window directly here:-->
+        <Button Canvas.Left="56" Canvas.Top="1504" Content="Open Window" Click="OpenSampleWindow_Click"/>
 
         <!--<TreeMap Canvas.Left="56" Canvas.Top="1688" Width="304" Height="200" ItemsSource="{Binding People}">
             <TreeMap.ItemDefinition>

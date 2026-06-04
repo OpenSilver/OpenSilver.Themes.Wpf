@@ -9,6 +9,7 @@
     <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -23,5 +24,10 @@
                 </GridView>
             </ListView.View>
         </ListView>
+
+        <StackPanel Grid.Row="2" Margin="0,16,0,0">
+            <TextBlock Text="Window (dialog)" FontSize="16" FontWeight="Bold" Margin="0,0,0,8"/>
+            <Button Content="Open Window" Click="OpenSampleWindow_Click" HorizontalAlignment="Left" Padding="12,4"/>
+        </StackPanel>
     </Grid>
 </Page>

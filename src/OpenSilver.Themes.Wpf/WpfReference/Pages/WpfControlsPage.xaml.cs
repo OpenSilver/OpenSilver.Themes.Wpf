@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace WpfReference.Pages
@@ -20,6 +21,20 @@ namespace WpfReference.Pages
 
             var listView = (ListView)((Grid)Content).Children[1];
             listView.ItemsSource = items;
+        }
+
+        private void OpenSampleWindow_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new Window
+            {
+                Title = "Sample Window",
+                Content = new TextBlock { Text = "Window Content", Margin = new Thickness(10) },
+                Width = 304,
+                Height = 152,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Owner = Window.GetWindow(this)
+            };
+            window.ShowDialog();
         }
     }
 }

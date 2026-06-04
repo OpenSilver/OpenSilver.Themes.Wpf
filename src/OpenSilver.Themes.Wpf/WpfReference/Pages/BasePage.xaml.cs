@@ -1,3 +1,4 @@
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 
@@ -19,6 +20,20 @@ namespace WpfReference.Pages
 
             Canvas.SetLeft(thumb, left);
             Canvas.SetTop(thumb, top);
+        }
+
+        private void OpenSampleWindow_Click(object sender, RoutedEventArgs e)
+        {
+            var window = new Window
+            {
+                Title = "Title",
+                Content = new TextBlock { Text = "ChildWindow", Margin = new Thickness(10) },
+                Width = 304,
+                Height = 152,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Owner = Window.GetWindow(this)
+            };
+            window.ShowDialog();
         }
     }
 }
