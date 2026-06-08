@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="OpenSilver" Version="3.4.0-preview-2026-05-18-082305-e858bb1d" />
+    <PackageReference Include="OpenSilver" Version="3.4.0-preview-2026-06-05-171217-6939c9a1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -35,6 +35,9 @@
     <Page Include="Pages\DefaultControlsPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\WpfControlsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
   <ItemGroup>
@@ -46,6 +49,7 @@
     <Compile Include="Pages\ChartsPointSeriesPage.xaml.cs" />
     <Compile Include="Pages\DataGridPage.xaml.cs" />
     <Compile Include="Pages\DefaultControlsPage.xaml.cs" />
+    <Compile Include="Pages\WpfControlsPage.xaml.cs" />
   </ItemGroup>
 
   <ItemGroup>

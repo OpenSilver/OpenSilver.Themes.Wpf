@@ -146,4 +146,32 @@
     <SolidColorBrush x:Key="ProgressBar.Background" Color="#FFE6E6E6"/>
     <SolidColorBrush x:Key="ProgressBar.Border" Color="#FFBCBCBC"/>
 
+    <!-- SystemColors polyfills for ContextMenu/MenuItem/Separator -->
+    <SolidColorBrush x:Key="Theme_SystemColors.ControlDarkBrushKey" Color="#FFA0A0A0"/>
+    <SolidColorBrush x:Key="Theme_SystemColors.MenuTextBrushKey" Color="#FF212121"/>
+
+    <!-- ContextMenu brushes -->
+    <SolidColorBrush x:Key="Menu.Static.Background" Color="#FFF5F5F5"/>
+    <SolidColorBrush x:Key="Menu.Static.Border" Color="#FF959595"/>
+    <SolidColorBrush x:Key="Menu.Static.Separator" Color="#FFE2E3E3"/>
+    <SolidColorBrush x:Key="Menu.Static.GutterFill" Color="#FFF1F1F1"/>
+
+    <!-- MenuItem brushes -->
+    <SolidColorBrush x:Key="MenuItem.Highlight.Background" Color="#3D26A0DA"/>
+    <SolidColorBrush x:Key="MenuItem.Highlight.Border" Color="#FF26A0DA"/>
+    <SolidColorBrush x:Key="MenuItem.Highlight.Disabled.Background" Color="#0A000000"/>
+    <SolidColorBrush x:Key="MenuItem.Highlight.Disabled.Border" Color="#21000000"/>
+
+    <!-- SystemColors polyfill for DatePicker/DatePickerTextBox -->
+    <SolidColorBrush x:Key="Theme_SystemColors.WindowTextBrushKey" Color="#FF000000"/>
+
+    <!-- DatePicker brushes -->
+    <SolidColorBrush x:Key="DatePicker.Static.Foreground" Color="#FF333333"/>
+    <SolidColorBrush x:Key="DatePicker.Watermark" Color="#FFAAAAAA"/>
+    <SolidColorBrush x:Key="DatePicker.TextBox.MouseOver.Border" Color="#FF99C1E2"/>
+    <SolidColorBrush x:Key="DatePicker.TextBox.Focus.Border" Color="#FF45D6FA"/>
+    <SolidColorBrush x:Key="DatePicker.Button.Background" Color="#FF1F3B53"/>
+    <SolidColorBrush x:Key="DatePicker.Button.MouseOver" Color="#FF448DCA"/>
+    <SolidColorBrush x:Key="DatePicker.Disabled.Overlay" Color="#A5FFFFFF"/>
+
 </ResourceDictionary>

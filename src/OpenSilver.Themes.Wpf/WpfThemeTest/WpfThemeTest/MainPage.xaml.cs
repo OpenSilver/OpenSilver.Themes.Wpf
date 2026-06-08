@@ -111,6 +111,11 @@ namespace WpfThemeTest
             NavigateToPage("/ChartsPointSeriesPage");
         }
 
+        private void ButtonWpfControlsPage_Click(object sender, RoutedEventArgs e)
+        {
+            NavigateToPage("/WpfControlsPage");
+        }
+
 
         void NavigateToPage(string targetUri)
         {

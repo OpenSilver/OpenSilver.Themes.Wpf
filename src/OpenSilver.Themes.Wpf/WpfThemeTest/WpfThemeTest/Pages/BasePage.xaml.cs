@@ -33,5 +33,6 @@ namespace WpfThemeTest.Pages
             Canvas.SetLeft(thumb, left);
             Canvas.SetTop(thumb, top);
         }
+
     }
 }

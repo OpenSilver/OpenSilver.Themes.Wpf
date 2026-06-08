@@ -1,3 +1,8 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Skipped controls (Silverlight-only, no WPF Aero2 equivalent):
+         - AutoCompleteBox : Silverlight control (WPF has no built-in equivalent).
+         - ValidationSummary : Silverlight validation display control. -->
+
 </ResourceDictionary>

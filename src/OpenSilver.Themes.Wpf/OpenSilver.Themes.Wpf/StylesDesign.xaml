@@ -4,6 +4,7 @@
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.xaml" />
         <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.xaml" />
+        <!--<ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.WpfCompat.xaml" />-->
         <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.Toolkit.xaml" />
         <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.Layout.Toolkit.xaml" />
         <ResourceDictionary Source="/OpenSilver.Themes.Wpf;component/Themes/OpenSilver.Controls.Input.xaml" />
