@@ -1064,14 +1064,14 @@
             <!-- OpenSilver adaptation: removed Content="{TemplateBinding SelectionBoxItem}" and
                  ContentTemplateSelector (not available). OpenSilver populates this ContentPresenter
                  internally by its name "ContentPresenter". -->
-            <ContentPresenter x:Name="contentPresenter" ContentTemplate="{TemplateBinding ItemTemplate}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            <ContentPresenter x:Name="ContentPresenter" ContentTemplate="{TemplateBinding ItemTemplate}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="HasItems" Value="false">
               <Setter Property="Height" TargetName="DropDownBorder" Value="95"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
-              <Setter TargetName="contentPresenter" Property="Opacity" Value="0.56"/>
+              <Setter TargetName="ContentPresenter" Property="Opacity" Value="0.56"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
