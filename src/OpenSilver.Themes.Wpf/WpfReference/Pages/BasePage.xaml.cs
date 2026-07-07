@@ -35,5 +35,13 @@ namespace WpfReference.Pages
             };
             window.ShowDialog();
         }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is MenuItem menuItem)
+            {
+                MenuOutputTextBlock.Text = $"Clicked: {menuItem.Header}";
+            }
+        }
     }
 }

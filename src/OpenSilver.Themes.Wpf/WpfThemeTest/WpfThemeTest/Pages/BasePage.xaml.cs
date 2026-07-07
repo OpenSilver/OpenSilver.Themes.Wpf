@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using System.Windows.Data;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Navigation;
 
 namespace WpfThemeTest.Pages
@@ -32,6 +25,14 @@ namespace WpfThemeTest.Pages
 
             Canvas.SetLeft(thumb, left);
             Canvas.SetTop(thumb, top);
+        }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is MenuItem menuItem)
+            {
+                MenuOutputTextBlock.Text = $"Clicked: {menuItem.Header}";
+            }
         }
 
     }
