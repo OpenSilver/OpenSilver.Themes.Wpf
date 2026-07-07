@@ -49,10 +49,98 @@ Object.defineProperty(window, 'osjs', {
             LIST: 'opensilver-list',
             LISTITEM: 'opensilver-listitem',
             HYPERLINK: 'opensilver-hyperlink',
-            WINDOW: 'opensilver-window',
             POPUP: 'opensilver-popup',
             INKPRESENTER: 'opensilver-inkpresenter',
             POINTER_CAPTURED: 'opensilver-pointer-captured'
+        });
+
+        // This enum must remain in sync with the enum in Key.cs
+        const KEY = Object.freeze({
+            Back: 8,
+            Tab: 9,
+            Return: 13,
+            Shift: 16,
+            Ctrl: 17,
+            Alt: 18,
+            Pause: 19,
+            CapsLock: 20,
+            Escape: 27,
+            Space: 32,
+            PageUp: 33,
+            PageDown: 34,
+            End: 35,
+            Home: 36,
+            Left: 37,
+            Up: 38,
+            Right: 39,
+            Down: 40,
+            Insert: 45,
+            Delete: 46,
+            D0: 48,
+            D1: 49,
+            D2: 50,
+            D3: 51,
+            D4: 52,
+            D5: 53,
+            D6: 54,
+            D7: 55,
+            D8: 56,
+            D9: 57,
+            LWin: 91,
+            RWin: 92,
+            NumPad0: 96,
+            NumPad1: 97,
+            NumPad2: 98,
+            NumPad3: 99,
+            NumPad4: 100,
+            NumPad5: 101,
+            NumPad6: 102,
+            NumPad7: 103,
+            NumPad8: 104,
+            NumPad9: 105,
+            Multiply: 106,
+            Add: 107,
+            Subtract: 109,
+            Decimal: 110,
+            Divide: 111,
+            F1: 112,
+            F2: 113,
+            F3: 114,
+            F4: 115,
+            F5: 116,
+            F6: 117,
+            F7: 118,
+            F8: 119,
+            F9: 120,
+            F10: 121,
+            F11: 122,
+            F12: 123,
+            F13: 124,
+            F14: 125,
+            F15: 126,
+            F16: 127,
+            F17: 128,
+            F18: 129,
+            F19: 130,
+            F20: 131,
+            F21: 132,
+            F22: 133,
+            F23: 134,
+            F24: 135,
+            NumLock: 138,
+            Scroll: 139,
+            OemSemicolon: 140,
+            OemPlus: 141,
+            OemComma: 142,
+            OemMinus: 143,
+            OemPeriod: 144,
+            OemQuestion: 145,
+            OemTilde: 146,
+            OemOpenBrackets: 149,
+            OemPipe: 150,
+            OemCloseBrackets: 151,
+            OemQuotes: 152,
+            OemBackslash: 154,
         });
 
         const _jsObjRef = new Map();
@@ -289,6 +377,13 @@ Object.defineProperty(window, 'osjs', {
                 registerRoot: function (rootId) {
                     const root = document.getElementById(rootId);
                     if (!root) return;
+
+                    // Set windowid on the root element for coordinate translation.
+                    Object.defineProperty(root, 'windowid', {
+                        value: rootId,
+                        writable: false,
+                        configurable: true,
+                    });
 
                     // Make sure the root div is keyboard focusable, so that we can tab into the app.
                     root.tabIndex = Math.max(root.tabIndex, 0);
@@ -739,22 +834,6 @@ Object.defineProperty(window, 'osjs', {
                 element.appendChild(canvas);
                 parent.appendChild(element);
             },
-            createWindow: function (id, rootElementId) {
-                const rootElement = document.getElementById(rootElementId);
-                if (!rootElement) return;
-
-                // Set the window on the root element, used by popups
-                Object.defineProperty(rootElement, 'windowid', {
-                    value: id,
-                    writable: false,
-                    configurable: true,
-                });
-
-                const w = createVisualElement('div', id, id);
-                w.classList.add(CSS_CLASS.WINDOW);
-
-                rootElement.appendChild(w);
-            },
             createPopupRoot: function (id, rootElementId, pointerEvents) {
                 const rootElement = document.getElementById(rootElementId);
                 if (!rootElement) return;
@@ -764,6 +843,38 @@ Object.defineProperty(window, 'osjs', {
                 popupRoot.style.pointerEvents = pointerEvents;
 
                 rootElement.appendChild(popupRoot);
+            },
+            createWindowHostRoot: function (id, rootElementId) {
+                const rootElement = document.getElementById(rootElementId);
+                if (!rootElement) return;
+
+                const element = createVisualElement('div', id, rootElement.windowid);
+                element.classList.add('opensilver-window-host-root');
+                element.style.pointerEvents = 'none';
+                element.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+                rootElement.appendChild(element);
+            },
+            createTaskbarItemRoot: function (id, rootElementId) {
+                const rootElement = document.getElementById(rootElementId);
+                if (!rootElement) return;
+
+                const element = createVisualElement('div', id, rootElement.windowid);
+                element.classList.add('opensilver-taskbar-item-root');
+
+                rootElement.appendChild(element);
+            },
+            createWindowOverlay: function (id, rootElementId, pointerEvents) {
+                const rootElement = document.getElementById(rootElementId);
+                if (!rootElement) return;
+
+                const overlay = document.createElement('div');
+                overlay.setAttribute('id', id);
+                overlay.classList.add('opensilver-window-overlay');
+                overlay.style.pointerEvents = pointerEvents;
+                setWindowId(overlay, rootElement.windowid);
+
+                rootElement.appendChild(overlay);
             },
             createInline: function (tagName, id, parentId) {
                 const parent = document.getElementById(parentId);
@@ -891,60 +1002,278 @@ Object.defineProperty(window, 'osjs', {
                     }
                 }
             },
-            setSvgPatternNaturalSize: function (patternId, imageId, renderTargetId, alignX, alignY) {
-                const pattern = document.getElementById(patternId);
-                const image = document.getElementById(imageId);
-                const renderTarget = document.getElementById(renderTargetId);
-
-                if (!pattern || !image || !renderTarget) return;
-
-                const img = document.createElement('img');
-                img.src = image.getAttribute('href');
-                img.onload = function () {
-                    const naturalWidth = img.naturalWidth;
-                    const naturalHeight = img.naturalHeight;
-
-                    image.setAttribute('width', naturalWidth);
-                    image.setAttribute('height', naturalHeight);
-
-                    const bounds = renderTarget.getBoundingClientRect();
-                    const width = bounds.width;
-                    const height = bounds.height;
-
-                    switch (alignX) {
-                        case 0: // AlignmentX.Left
-                            viewBoxAlignX = 0;
-                            break;
-                        case 1: // AlignmentX.Center
-                            viewBoxAlignX = (naturalWidth - width) / 2;
-                            break;
-                        case 2: // AlignmentX.Right
-                            viewBoxAlignX = naturalWidth - width;
-                            break;
-                        default:
-                            viewBoxAlignX = 0;
-                            break;
-                    }
-
-                    let viewBoxAlignY;
-                    switch (alignY) {
-                        case 0: // AlignmentY.Top
-                            viewBoxAlignY = 0;
-                            break;
-                        case 1: // AlignmentY.Center
-                            viewBoxAlignY = (naturalHeight - height) / 2;
-                            break;
-                        case 2: // AlignmentY.Bottom
-                            viewBoxAlignY = naturalHeight - height;
-                            break;
-                        default:
-                            viewBoxAlignY = 0;
-                            break;
-                    }
-
-                    pattern.setAttribute('viewBox', `${viewBoxAlignX} ${viewBoxAlignY} ${width} ${height}`);
+            drawSvgPattern: (function () {
+                const TileMode = {
+                    None: 0,
+                    FlipX: 1,
+                    FlipY: 2,
+                    FlipXY: 3,
+                    Tile: 4,
                 };
-            },
+
+                const AlignmentX = {
+                    Left: 0,
+                    Center: 1,
+                    Right: 2,
+                };
+
+                const AlignmentY = {
+                    Top: 0,
+                    Center: 1,
+                    Bottom: 2,
+                };
+
+                const BrushMappingMode = {
+                    Absolute: 0,
+                    RelativeToBoundingBox: 1,
+                };
+
+                const Stretch = {
+                    None: 0,
+                    Fill: 1,
+                    Uniform: 2,
+                    UniformToFill: 3,
+                };
+
+                function clear(element) {
+                    element.setAttribute('width', 0);
+                    element.setAttribute('height', 0);
+                }
+
+                return function (patternId, cropId, imageId, shapeId, tileMode, vpUnits, vpXr, vpYr, vpWr, vpHr, vbUnits, vbXr, vbYr, vbWr, vbHr, stretch, alignX, alignY) {
+                    // ImageBrush.SvgPattern DOM layout:
+                    //   <pattern>        tile placement + tiling rule (TileMode + Viewport*Units)
+                    //     <svg id=crop>  Viewport bounds + Viewbox->Viewport mapping (Stretch + Alignment).
+                    //                    Its overflow="hidden" (default) clips the source content to the
+                    //                    Viewport edges.
+                    //       <image>      natural-size source bitmap (preserveAspectRatio="none", set in C#)
+                    //
+                    // Per WPF semantics (TileBrush docs):
+                    //   "TileBrush contents are never clipped to the Viewbox. However, TileBrush
+                    //    contents are clipped to the edges of the Viewport, which sets the values for
+                    //    the base tile."
+                    // So the Viewbox only defines the *source rectangle that maps to the Viewport*;
+                    // image content outside the Viewbox region still appears (as long as it falls
+                    // inside the Viewport after the Stretch/Alignment-driven mapping). The only
+                    // clipping that happens is at the Viewport edges, which is exactly what the
+                    // crop <svg>'s default overflow="hidden" provides.
+                    //
+                    // Coordinate systems:
+                    //   - user space:    the shape's parent <svg> user space (DIPs).
+                    //   - content space: the pattern's content coordinate system. With
+                    //                    patternContentUnits="userSpaceOnUse", per the SVG spec the
+                    //                    content origin is *translated to the top-left corner of each
+                    //                    tile*. So content (0, 0) sits at user-space (pattern.x,
+                    //                    pattern.y) for every tile, NOT at the SVG origin.
+                    //   - image-pixel space: set up by crop's viewBox, scaled by crop's
+                    //                    preserveAspectRatio rule onto the crop bounds.
+                    //
+                    // We always use patternUnits=patternContentUnits="userSpaceOnUse" and pre-compute
+                    // every coordinate in DIPs from the shape's getBBox(); a nested <svg> inside a
+                    // pattern with objectBoundingBox content units is not reliable across browsers.
+                    //
+                    // Property enum values (must match the C# enums):
+                    //   TileMode:        0=None, 4=Tile  (FlipX/FlipY/FlipXY not implemented)
+                    //   BrushMappingMode (viewportUnits/viewboxUnits): 0=Absolute, 1=RelativeToBoundingBox
+                    //   Stretch:         0=None, 1=Fill, 2=Uniform, 3=UniformToFill
+                    //   AlignmentX:      0=Left, 1=Center, 2=Right
+                    //   AlignmentY:      0=Top,  1=Center, 2=Bottom
+
+                    const pattern = document.getElementById(patternId);
+                    const crop = document.getElementById(cropId);
+                    const image = document.getElementById(imageId);
+                    const shape = document.getElementById(shapeId);
+
+                    if (!pattern || !crop || !image || !shape) return;
+
+                    // Tag this invocation with a monotonically increasing token stored on the
+                    // <pattern> node. A late onload from an earlier call would otherwise be
+                    // able to overwrite the attributes written by a later call (the order in
+                    // which load events on different <img> instances fire is not guaranteed
+                    // by the HTML spec, especially for the same URL hitting the memory cache),
+                    // so any apply() whose token no longer matches the latest one is dropped.
+                    const token = (pattern._drawToken | 0) + 1;
+                    pattern._drawToken = token;
+
+                    const src = image.getAttribute('href');
+                    if (!src) {
+                        clear(crop);
+                        return;
+                    }
+
+                    const img = new Image();
+                    img.src = src;
+
+                    const apply = function () {
+                        if (pattern._drawToken !== token) return; // superseded by a newer call
+
+                        const natW = img.naturalWidth;
+                        const natH = img.naturalHeight;
+                        if (natW <= 0 || natH <= 0) {
+                            clear(crop);
+                            return;
+                        }
+
+                        // 1. Resolve Viewbox to absolute image-pixel coordinates.
+                        let vbX, vbY, vbW, vbH;
+                        if (vbUnits === BrushMappingMode.RelativeToBoundingBox) {
+                            vbX = vbXr * natW;
+                            vbY = vbYr * natH;
+                            vbW = vbWr * natW;
+                            vbH = vbHr * natH;
+                        } else {
+                            vbX = vbXr;
+                            vbY = vbYr;
+                            vbW = vbWr;
+                            vbH = vbHr;
+                        }
+
+                        if (vbW <= 0 || vbH <= 0) {
+                            clear(crop);
+                            return;
+                        }
+
+                        // 2. Shape bounding box (in the shape's parent <svg> user space, in DIPs).
+                        let bboxX = 0, bboxY = 0, bboxW = 0, bboxH = 0;
+                        try {
+                            const b = shape.getBBox();
+                            bboxX = b.x;
+                            bboxY = b.y;
+                            bboxW = b.width;
+                            bboxH = b.height;
+                        } catch (e) {
+                            // getBBox may throw before the element is laid out; treat as empty.
+                        }
+
+                        // 3. Resolve Viewport to DIPs relative to the shape bbox's top-left.
+                        let vpX, vpY, vpW, vpH;
+                        if (vpUnits === BrushMappingMode.RelativeToBoundingBox) {
+                            vpX = vpXr * bboxW;
+                            vpY = vpYr * bboxH;
+                            vpW = vpWr * bboxW;
+                            vpH = vpHr * bboxH;
+                        } else {
+                            vpX = vpXr;
+                            vpY = vpYr;
+                            vpW = vpWr;
+                            vpH = vpHr;
+                        }
+
+                        if (vpW <= 0 || vpH <= 0) {
+                            clear(crop);
+                            return;
+                        }
+
+                        // 4. <pattern> bounds in user space, and crop <svg> origin in pattern content
+                        //    space (which has its origin at the tile's top-left in user space).
+                        //
+                        //    TileMode.Tile -> tile = Viewport (so it repeats across the shape).
+                        //                     Tile origin in user space = (bboxX+vpX, bboxY+vpY), so
+                        //                     the crop <svg> sits at content (0, 0) to fill the tile.
+                        //    TileMode.None -> tile = full shape bbox (so it never repeats; the base
+                        //                     tile is placed inside it by the crop <svg>).
+                        //                     Tile origin = shape bbox top-left, so the crop <svg>
+                        //                     sits at content (vpX, vpY) inside the shape.
+                        pattern.setAttribute('patternUnits', 'userSpaceOnUse');
+                        pattern.setAttribute('patternContentUnits', 'userSpaceOnUse');
+
+                        let cropOriginX, cropOriginY;
+                        if (tileMode === TileMode.None) {
+                            pattern.setAttribute('x', bboxX);
+                            pattern.setAttribute('y', bboxY);
+                            pattern.setAttribute('width', bboxW);
+                            pattern.setAttribute('height', bboxH);
+                            cropOriginX = vpX;
+                            cropOriginY = vpY;
+                        } else {
+                            // Tile (any not-yet-supported flip mode falls back to Tile)
+                            pattern.setAttribute('x', bboxX + vpX);
+                            pattern.setAttribute('y', bboxY + vpY);
+                            pattern.setAttribute('width', vpW);
+                            pattern.setAttribute('height', vpH);
+                            cropOriginX = 0;
+                            cropOriginY = 0;
+                        }
+
+                        // 5. Crop <svg> bounds are always exactly the Viewport (so overflow="hidden"
+                        //    clips at the Viewport edges, matching WPF). The viewBox defines the
+                        //    image-pixel rectangle that maps to those bounds.
+                        //
+                        //    - Stretch != None: viewBox = the Viewbox. preserveAspectRatio implements
+                        //      Fill ("none"), Uniform ("<align> meet"), UniformToFill ("<align> slice").
+                        //      Image content outside the Viewbox is *not* clipped at the Viewbox -- it
+                        //      simply maps to crop-output coordinates outside the [0..vpW, 0..vpH]
+                        //      window and is then trimmed by overflow="hidden".
+                        //
+                        //    - Stretch = None: viewBox spans the Viewport in image-pixel units, shifted
+                        //      so that the Viewbox's top-left lands at (alignDipX, alignDipY) inside
+                        //      the Viewport. preserveAspectRatio="none" plus matching viewBox/output
+                        //      sizes gives a 1:1 DIP-to-pixel mapping (the brush's "natural size"
+                        //      behavior). Image content outside the Viewbox naturally appears wherever
+                        //      it lands inside the Viewport.
+                        let cropVbX, cropVbY, cropVbW, cropVbH, preserveAR;
+
+                        if (stretch === Stretch.None) {
+                            let alignDipX, alignDipY;
+
+                            if (alignX === AlignmentX.Left) {
+                                alignDipX = 0;
+                            } else if (alignX === AlignmentX.Right) {
+                                alignDipX = vpW - vbW;
+                            } else {
+                                alignDipX = (vpW - vbW) / 2;
+                            }
+
+                            if (alignY === AlignmentY.Top) {
+                                alignDipY = 0;
+                            } else if (alignY === AlignmentY.Bottom) {
+                                alignDipY = vpH - vbH;
+                            } else {
+                                alignDipY = (vpH - vbH) / 2;
+                            }
+
+                            cropVbX = vbX - alignDipX;
+                            cropVbY = vbY - alignDipY;
+                            cropVbW = vpW;
+                            cropVbH = vpH;
+                            preserveAR = 'none';
+                        } else {
+                            cropVbX = vbX;
+                            cropVbY = vbY;
+                            cropVbW = vbW;
+                            cropVbH = vbH;
+
+                            const xa = alignX === AlignmentX.Left ? 'xMin' : (alignX === AlignmentX.Right ? 'xMax' : 'xMid');
+                            const ya = alignY === AlignmentY.Top ? 'YMin' : (alignY === AlignmentY.Bottom ? 'YMax' : 'YMid');
+
+                            if (stretch === Stretch.Fill) {
+                                preserveAR = 'none';
+                            } else if (stretch === Stretch.Uniform) {
+                                preserveAR = `${xa}${ya} meet`;
+                            } else if (stretch === Stretch.UniformToFill) {
+                                preserveAR = `${xa}${ya} slice`;
+                            } else {
+                                preserveAR = 'none';
+                            }
+                        }
+
+                        crop.setAttribute('x', cropOriginX);
+                        crop.setAttribute('y', cropOriginY);
+                        crop.setAttribute('width', vpW);
+                        crop.setAttribute('height', vpH);
+                        crop.setAttribute('viewBox', `${cropVbX} ${cropVbY} ${cropVbW} ${cropVbH}`);
+                        crop.setAttribute('preserveAspectRatio', preserveAR);
+
+                        // 6. Image always at natural size at the origin of the image-pixel coord system.
+                        image.setAttribute('x', 0);
+                        image.setAttribute('y', 0);
+                        image.setAttribute('width', natW);
+                        image.setAttribute('height', natH);
+                    };
+
+                    img.decode().then(apply, apply);
+                };
+            })(),
             arrangeRectangle: function (id, x, y, width, height) {
                 const rect = document.getElementById(id);
                 if (rect) {
@@ -1221,6 +1550,117 @@ Object.defineProperty(window, 'osjs', {
                     return computedColor;
                 }
                 return '';
+            },
+            keyFromKeyboardEvent: function (event) {
+                // 1 - Try to use the physical key location when it is safe (i.e. layout independent)
+                // 2 - Attempt to map from the produced key
+                // 3 - Return keyCode
+
+                switch (event.code) {
+                    case 'Digit0': return KEY.D0;
+                    case 'Digit1': return KEY.D1;
+                    case 'Digit2': return KEY.D2;
+                    case 'Digit3': return KEY.D3;
+                    case 'Digit4': return KEY.D4;
+                    case 'Digit5': return KEY.D5;
+                    case 'Digit6': return KEY.D6;
+                    case 'Digit7': return KEY.D7;
+                    case 'Digit8': return KEY.D8;
+                    case 'Digit9': return KEY.D9;
+                    case 'Numpad0': return KEY.NumPad0;
+                    case 'Numpad1': return KEY.NumPad1;
+                    case 'Numpad2': return KEY.NumPad2;
+                    case 'Numpad3': return KEY.NumPad3;
+                    case 'Numpad4': return KEY.NumPad4;
+                    case 'Numpad5': return KEY.NumPad5;
+                    case 'Numpad6': return KEY.NumPad6;
+                    case 'Numpad7': return KEY.NumPad7;
+                    case 'Numpad8': return KEY.NumPad8;
+                    case 'Numpad9': return KEY.NumPad9;
+                    case 'NumpadEnter': return KEY.Return;
+                    case 'NumpadDecimal': return KEY.Decimal;
+                    case 'NumpadMultiply': return KEY.Multiply;
+                    case 'NumpadAdd': return KEY.Add;
+                    case 'NumpadSubtract': return KEY.Subtract;
+                    case 'NumpadDivide': return KEY.Divide;
+                    case 'NumLock': return KEY.NumLock;
+                    case 'F1': return KEY.F1;
+                    case 'F2': return KEY.F2;
+                    case 'F3': return KEY.F3;
+                    case 'F4': return KEY.F4;
+                    case 'F5': return KEY.F5;
+                    case 'F6': return KEY.F6;
+                    case 'F7': return KEY.F7;
+                    case 'F8': return KEY.F8;
+                    case 'F9': return KEY.F9;
+                    case 'F10': return KEY.F10;
+                    case 'F11': return KEY.F11;
+                    case 'F12': return KEY.F12;
+                    case 'F13': return KEY.F13;
+                    case 'F14': return KEY.F14;
+                    case 'F15': return KEY.F15;
+                    case 'F16': return KEY.F16;
+                    case 'F17': return KEY.F17;
+                    case 'F18': return KEY.F18;
+                    case 'F19': return KEY.F19;
+                    case 'F20': return KEY.F20;
+                    case 'F21': return KEY.F21;
+                    case 'F22': return KEY.F22;
+                    case 'F23': return KEY.F23;
+                    case 'F24': return KEY.F24;
+                }
+
+                if (event.key.length === 1) {
+                    if (event.key >= 'A' && event.key <= 'Z') {
+                        return event.key.charCodeAt(0);
+                    }
+
+                    if (event.key >= 'a' && event.key <= 'z') {
+                        return event.key.charCodeAt(0) - 32;
+                    }
+                }
+
+                switch (event.key) {
+                    case 'Backspace': return KEY.Back;
+                    case 'Tab': return KEY.Tab;
+                    case 'Enter': return KEY.Return;
+                    case 'Shift': return KEY.Shift;
+                    case 'Control': return KEY.Ctrl;
+                    case 'Alt': return KEY.Alt;
+                    case 'AltGraph': return KEY.Alt;
+                    case 'Pause': return KEY.Pause;
+                    case 'CapsLock': return KEY.CapsLock;
+                    case 'Escape': return KEY.Escape;
+                    case ' ': return KEY.Space;
+                    case 'PageUp': return KEY.PageUp;
+                    case 'PageDown': return KEY.PageDown;
+                    case 'End': return KEY.End;
+                    case 'Home': return KEY.Home;
+                    case 'ArrowLeft': return KEY.Left;
+                    case 'ArrowUp': return KEY.Up;
+                    case 'ArrowRight': return KEY.Right;
+                    case 'ArrowDown': return KEY.Down;
+                    case 'Insert': return KEY.Insert;
+                    case 'Delete': return KEY.Delete;
+                    case 'Meta': return event.location === KeyboardEvent.DOM_KEY_LOCATION_RIGHT ? KEY.RWin : KEY.LWin;
+                    case 'ScrollLock': return KEY.Scroll;
+                    case ';': return KEY.OemSemicolon;
+                    case '+': return KEY.OemPlus;
+                    case ',': return KEY.OemComma;
+                    case '-': return KEY.OemMinus;
+                    case '.': return KEY.OemPeriod;
+                    case '?': return KEY.OemQuestion;
+                    case '~': return KEY.OemTilde;
+                    case '[': return KEY.OemOpenBrackets;
+                    case '{': return KEY.OemOpenBrackets;
+                    case '|': return KEY.OemPipe;
+                    case ']': return KEY.OemCloseBrackets;
+                    case '}': return KEY.OemCloseBrackets;
+                    case '\'': return KEY.OemQuotes;
+                    case '\\': return KEY.OemBackslash;
+                }
+
+                return event.keyCode;
             },
             htmlPresenter: Object.freeze({
                 createView: function (id, contentId, parentId, useShadowDom) {
@@ -1752,26 +2192,7 @@ Object.defineProperty(window, 'osjs', {
                 };
 
                 function navigateInDirection(view, e) {
-                    if (!e.shiftKey && !e.ctrlKey && getSelectionLength(view) > 0) {
-                        return true;
-                    }
-
-                    switch (e.key) {
-                        case 'ArrowUp':
-                            return getCaretPosition(view) > 0;
-                        case 'ArrowDown':
-                            return getCaretPosition(view) < view.value.length;
-                        case 'ArrowLeft':
-                            return window.getComputedStyle(view).direction === 'ltr' ?
-                                (getCaretPosition(view) > 0) :
-                                (getCaretPosition(view) < view.value.length);
-                        case 'ArrowRight':
-                            return window.getComputedStyle(view).direction === 'ltr' ?
-                                (getCaretPosition(view) < view.value.length) :
-                                (getCaretPosition(view) > 0);
-                        default:
-                            return false;
-                    }
+                    return true;
                 };
 
                 function navigateByPage(view, e) {
@@ -2281,24 +2702,7 @@ Object.defineProperty(window, 'osjs', {
                 }
 
                 function navigateInDirection(ql, e) {
-                    if (!e.shiftKey && !e.ctrlKey && getSelectionLength(ql) > 0) return true;
-
-                    switch (e.key) {
-                        case 'ArrowUp':
-                            return getCaretPosition(ql) > 0;
-                        case 'ArrowDown':
-                            return getCaretPosition(ql) < getLength(ql);
-                        case 'ArrowLeft':
-                            return window.getComputedStyle(ql.container).direction === 'ltr' ?
-                                (getCaretPosition(ql) > 0) :
-                                (getCaretPosition(ql) < getLength(ql));
-                        case 'ArrowRight':
-                            return window.getComputedStyle(ql.container).direction === 'ltr' ?
-                                (getCaretPosition(ql) < getLength(ql)) :
-                                (getCaretPosition(ql) > 0);
-                        default:
-                            return false;
-                    }
+                    return true;
                 }
 
                 function navigateByPage(ql, e) {
@@ -2691,8 +3095,70 @@ Object.defineProperty(window, 'osjs', {
                     },
                 }
             })()),
+            cursors: Object.freeze({
+                create: function (payload) {
+                    const binary = atob(payload);
+                    const length = binary.length;
+                    const bytes = new Uint8Array(length);
+
+                    for (let i = 0; i < length; i++) {
+                        bytes[i] = binary.charCodeAt(i);
+                    }
+
+                    const blob = new Blob([bytes], { type: 'image/x-icon' });
+                    return URL.createObjectURL(blob);
+                },
+                release: function (url) {
+                    URL.revokeObjectURL(url);
+                },
+            }),
+            visualBrush: Object.freeze((function () {
+                return {
+                    createRenderArea: function (id, parentId) {
+                        const parent = document.getElementById(parentId);
+                        if (parent) {
+                            const renderArea = document.createElement('div');
+                            renderArea.id = id;
+                            renderArea.style.position = 'absolute';
+                            renderArea.style.opacity = '0';
+                            renderArea.style.left = '-100000px';
+                            renderArea.style.top = '-100000px';
+                            parent.appendChild(renderArea);
+                            return true;
+                        }
+                        return false;
+                    },
+                    create: async function (id, pixelRatio, callback) {
+                        const element = document.getElementById(id);
+                        if (!element) {
+                            callback('');
+                            return;
+                        }
+
+                        let blob = null;
+                        try {
+                            const bounds = element.getBoundingClientRect();
+                            blob = await htmlToImage.toBlob(element, {
+                                width: bounds.width,
+                                height: bounds.height,
+                                pixelRatio: pixelRatio,
+                            });
+                        } catch (error) { }
+
+                        if (blob) {
+                            callback(URL.createObjectURL(blob));
+                        } else {
+                            callback('');
+                        }
+                    },
+                    release: function (url) {
+                        URL.revokeObjectURL(url);
+                    },
+                }
+            })()),
         };
     })()),
     writable: false,
     configurable: false,
 });
+
