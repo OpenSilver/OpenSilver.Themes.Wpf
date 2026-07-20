@@ -1,12 +1,13 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:data="clr-namespace:System.Windows.Controls;assembly=OpenSilver.Controls.Data">
 
     <!-- Skipped controls (Silverlight-only, no WPF Aero2 equivalent):
          - DataPager : Silverlight data paging control. -->
 
-    <!-- OpenSilver adaptation: DataGrid uses the Silverlight architecture (OpenSilver.Controls.Data)
-         styled with WPF Aero2 colors and proportions. -->
+    <!-- OpenSilver adaptation: WPF DataGrid is PresentationFramework; OpenSilver uses
+         OpenSilver.Controls.Data (Silverlight architecture).
+         Workaround: keep OS DataGrid template parts, style with Aero2 colors/proportions. -->
 
     <!-- DataGrid brushes -->
     <SolidColorBrush x:Key="DataGrid.Static.Border" Color="#FF688CAF"/>
@@ -278,9 +279,11 @@
     <Style TargetType="DataGridRowHeader" BasedOn="{StaticResource WpfDefaultDataGridRowHeaderStyle}" />
 
     <!-- DataGrid -->
-    <!-- OpenSilver adaptation: Uses WPF's grid layout structure (column headers + content + scrollbars in a single Grid)
-         but with OpenSilver's part names (RowsPresenter, ColumnHeadersPresenter, VerticalScrollbar, HorizontalScrollbar, FrozenColumnScrollBarSpacer).
-         WPF wraps in a ScrollViewer; OpenSilver manages scrolling via direct ScrollBar references. -->
+    <!-- OpenSilver adaptation: WPF wraps content in a ScrollViewer; OpenSilver scrolls via direct
+         ScrollBar template parts.
+         Workaround: WPF-like grid (headers + content + scrollbars) with OpenSilver part names
+         (RowsPresenter, ColumnHeadersPresenter, VerticalScrollbar, HorizontalScrollbar,
+         FrozenColumnScrollBarSpacer). -->
     <Style x:Key="WpfDefaultDataGridStyle" TargetType="data:DataGrid">
         <Setter Property="RowBackground" Value="{StaticResource DataGrid.Row.Background}" />
         <Setter Property="AlternatingRowBackground" Value="{StaticResource DataGrid.Row.Background}" />

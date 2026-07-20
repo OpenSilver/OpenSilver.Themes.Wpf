@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:System.Windows.Controls;assembly=OpenSilver.Controls"
                     xmlns:controlsPrimitives="clr-namespace:System.Windows.Controls.Primitives;assembly=OpenSilver.Controls">
@@ -179,12 +179,15 @@
                                 <Rectangle Grid.Row="0" Grid.Column="0" RadiusX="1" RadiusY="1" Fill="#A5FFFFFF"/>
                                 <Rectangle Grid.Row="0" Grid.Column="1" RadiusX="1" RadiusY="1" Fill="#A5FFFFFF" Height="18" Width="19" Margin="3,0,3,0" />
                             </Grid>
-                            <!-- OpenSilver adaptation: Popup moved outside PART_DisabledVisual (Popup placement works regardless of visual parent) -->
+                            <!-- OpenSilver adaptation: WPF nests PART_Popup inside PART_DisabledVisual.
+                                 Workaround: place Popup as a sibling outside PART_DisabledVisual so
+                                 placement still works when the disabled overlay is present.
+                                 WPF StaysOpen="False" → OpenSilver StayOpen="False" (different property name). -->
                             <Popup x:Name="PART_Popup" 
                                    PlacementTarget="{Binding ElementName=PART_TextBox}"
                                    Placement="Bottom"
+                                   StayOpen="False"
                                    AllowsTransparency="True" />
-                            <!-- OpenSilver adaptation: Removed StaysOpen (not available on OpenSilver Popup) -->
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -204,8 +207,9 @@
         <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.WindowTextBrushKey}" />
         <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.WindowBrushKey}" />
         <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
-        <!-- OpenSilver adaptation: Removed ScrollViewer.PanningMode (not available) -->
-        <!-- OpenSilver adaptation: Removed Style.Triggers with DataTrigger for AccessibilitySwitches (not available) -->
+        <!-- OpenSilver adaptation: ScrollViewer.PanningMode omitted (not available; no substitute). -->
+        <!-- OpenSilver adaptation: AccessibilitySwitches DataTrigger Style.Triggers omitted (type not
+             available; watermark / chrome always use the standard template). -->
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DatePickerTextBox">
@@ -272,7 +276,8 @@
                                     <Border.BorderBrush>
                                         <SolidColorBrush Color="#FFFFFFFF"/>
                                     </Border.BorderBrush>
-                                    <!-- OpenSilver adaptation: Added Content binding (WPF sets this programmatically but OpenSilver needs it in XAML) -->
+                                    <!-- OpenSilver adaptation: WPF assigns ContentPresenter.Content in code.
+                                         Workaround: bind Content in XAML so the watermark shows under OpenSilver. -->
                                     <ContentControl x:Name="PART_Watermark"
                                                         Content="{TemplateBinding Watermark}"
                                                         Opacity="0"
@@ -559,7 +564,9 @@
                             <Border CornerRadius="1" BorderBrush="#FFFFFFFF" BorderThickness="2">
                                 <Grid>
                                     <Grid.Resources>
-                                        <!-- OpenSilver adaptation: DayTitleTemplate uses x:Name instead of x:Key with CalendarItem.DayTitleTemplateResourceKey (not available) -->
+                                        <!-- OpenSilver adaptation: WPF keys DayTitleTemplate with
+                                             {x:Static CalendarItem.DayTitleTemplateResourceKey}.
+                                             Workaround: x:Name="DayTitleTemplate" (OpenSilver looks up by name). -->
                                         <DataTemplate x:Name="DayTitleTemplate">
                                             <TextBlock
                                                 FontWeight="Bold" 
@@ -811,10 +818,10 @@
             TabControl
         ==================================================================-->
 
-    <!-- OpenSilver adaptation: TabControl and TabItem use the OpenSilver 4-grid/8-template architecture
-         instead of WPF's single-grid-with-triggers approach because OpenSilver cannot target named
-         RowDefinition/ColumnDefinition objects in triggers (they are not part of the visual tree).
-         The visual appearance (colors, borders, proportions) matches Aero2. -->
+    <!-- OpenSilver adaptation: WPF TabControl uses one grid with triggers that retarget
+         RowDefinition/ColumnDefinition. OpenSilver cannot target named definitions in triggers
+         (they are not in the visual tree).
+         Workaround: OpenSilver 4-grid / 8-template architecture; Aero2 colors/borders/proportions kept. -->
 
     <!-- TabItem brushes -->
     <LinearGradientBrush x:Key="TabItem.Static.Background" StartPoint="0,0" EndPoint="0,1">

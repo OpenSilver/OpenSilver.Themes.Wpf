@@ -227,7 +227,7 @@ namespace WpfThemeTest
 
         private void ValidateProperty(string propertyName, object value)
         {
-            var results = new List<ValidationResult>();
+            var results = new List<System.ComponentModel.DataAnnotations.ValidationResult>();
             var context = new ValidationContext(this) { MemberName = propertyName };
 
             if (!Validator.TryValidateProperty(value, context, results))

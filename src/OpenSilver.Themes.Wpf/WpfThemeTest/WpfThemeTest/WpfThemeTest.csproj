@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="OpenSilver" Version="3.4.0-preview-2026-07-03-134452-d65dd77f" />
+    <PackageReference Include="OpenSilver" Version="3.4.0-preview-2026-07-17-092454-6d20dec3" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,5 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:wpf="clr-namespace:System.Windows.Controls;assembly=OpenSilver.WpfCompat">
 
   <!-- Skipped controls (Silverlight/OpenSilver-only, no WPF Aero2 equivalent):
        - ChildWindow : OpenSilver-specific modal dialog. Could be styled to resemble a WPF Window.
@@ -152,15 +153,14 @@
            BasedOn="{StaticResource WpfDefaultRepeatButtonStyle}" />
 
   <!--TextBox-->
-  <!-- OpenSilver adaptation: removed the following setters that cause build errors:
-       - KeyboardNavigation.TabNavigation="None" : KeyboardNavigationMode.None not defined in OpenSilver
-       - Stylus.IsFlicksEnabled="False" : System.Windows.Input.Stylus type not available
-       - ScrollViewer.PanningMode="VerticalFirst" : PanningMode type not available -->
+  <!-- OpenSilver adaptation: ScrollViewer.PanningMode omitted (not available; no substitute). -->
     <Style x:Key="WpfDefaultTextBoxStyle" TargetType="{x:Type TextBox}">
         <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.WindowBrushKey}"/>
         <Setter Property="BorderBrush" Value="{StaticResource TextBox.Static.Border}"/>
         <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.ControlTextBrushKey}"/>
         <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="AllowDrop" Value="true"/>
@@ -261,16 +261,15 @@
            BasedOn="{StaticResource WpfDefaultCheckBoxStyle}" />
 
   <!--PasswordBox-->
-  <!-- OpenSilver adaptation: removed the following setters that cause build errors:
-       - KeyboardNavigation.TabNavigation="None" : KeyboardNavigationMode.None not defined in OpenSilver
-       - Stylus.IsFlicksEnabled="False" : System.Windows.Input.Stylus type not available
-       - ScrollViewer.PanningMode="VerticalFirst" : PanningMode type not available -->
+  <!-- OpenSilver adaptation: ScrollViewer.PanningMode omitted (not available; no substitute). -->
     <Style x:Key="WpfDefaultPasswordBoxStyle" TargetType="{x:Type PasswordBox}">
         <Setter Property="PasswordChar" Value="●"/>
         <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.WindowBrushKey}"/>
         <Setter Property="BorderBrush" Value="{StaticResource TextBox.Static.Border}"/>
         <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.ControlTextBrushKey}"/>
         <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
         <Setter Property="AllowDrop" Value="true"/>
@@ -357,10 +356,6 @@
            BasedOn="{StaticResource WpfDefaultRadioButtonStyle}" />
 
     <!--ListBoxItem-->
-    <!-- OpenSilver adaptation: Selector.IsSelectionActiveProperty is not defined in OpenSilver.
-       Original WPF uses two MultiTriggers keyed on Selector.IsSelectionActive (True/False) + IsSelected
-       to switch between active (blue) and inactive (gray) selection colors.
-       Workaround: MultiDataTriggers that bind to the parent ListBox's IsKeyboardFocusWithin instead. -->
     <Style x:Key="WpfDefaultListBoxItemStyle" TargetType="{x:Type ListBoxItem}">
         <Setter Property="SnapsToDevicePixels" Value="True"/>
         <Setter Property="Padding" Value="4,1"/>
@@ -384,22 +379,22 @@
                             <Setter TargetName="Bd" Property="Background" Value="{StaticResource Item.MouseOver.Background}"/>
                             <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Item.MouseOver.Border}"/>
                         </MultiTrigger>
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding Path=IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}" Value="False"/>
-                                <Condition Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource Self}}" Value="True"/>
-                            </MultiDataTrigger.Conditions>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Selector.IsSelectionActive" Value="False"/>
+                                <Condition Property="IsSelected" Value="True"/>
+                            </MultiTrigger.Conditions>
                             <Setter TargetName="Bd" Property="Background" Value="{StaticResource Item.SelectedInactive.Background}"/>
                             <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Item.SelectedInactive.Border}"/>
-                        </MultiDataTrigger>
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding Path=IsKeyboardFocusWithin, RelativeSource={RelativeSource AncestorType={x:Type ListBox}}}" Value="True"/>
-                                <Condition Binding="{Binding Path=IsSelected, RelativeSource={RelativeSource Self}}" Value="True"/>
-                            </MultiDataTrigger.Conditions>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Selector.IsSelectionActive" Value="True"/>
+                                <Condition Property="IsSelected" Value="True"/>
+                            </MultiTrigger.Conditions>
                             <Setter TargetName="Bd" Property="Background" Value="{StaticResource Item.SelectedActive.Background}"/>
                             <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Item.SelectedActive.Border}"/>
-                        </MultiDataTrigger>
+                        </MultiTrigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Bd" Property="TextElement.Foreground" Value="{DynamicResource Theme_SystemColors.GrayTextBrushKey}"/>
                         </Trigger>
@@ -412,11 +407,10 @@
            BasedOn="{StaticResource WpfDefaultListBoxItemStyle}" />
 
     <!--ListBox-->
-  <!-- OpenSilver adaptation: removed the following that cause build errors:
-       - ScrollViewer.PanningMode="Both" : PanningMode type not available
-       - Stylus.IsFlicksEnabled="False" : System.Windows.Input.Stylus type not available
-       - MultiTrigger on IsGrouping + VirtualizingPanel.IsVirtualizingWhenGrouping :
-         VirtualizingPanel.IsVirtualizingWhenGrouping not defined in OpenSilver -->
+  <!-- OpenSilver adaptation:
+       - ScrollViewer.PanningMode: omitted (not available; no substitute).
+       - VirtualizingPanel.IsVirtualizingWhenGrouping MultiTrigger: omitted (property not available);
+         CanContentScroll stays at its style default. -->
   <Style x:Key="WpfDefaultListBoxStyle" TargetType="{x:Type ListBox}">
         <Setter Property="Background" Value="{StaticResource ListBox.Static.Background}"/>
         <Setter Property="BorderBrush" Value="{StaticResource ListBox.Static.Border}"/>
@@ -425,17 +419,19 @@
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
         <Setter Property="ScrollViewer.CanContentScroll" Value="true"/>
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
         <!-- OpenSilver adaptation: WPF defaults HorizontalContentAlignment to Left, OpenSilver defaults
-             to Stretch/Center. Added explicitly since ListBoxItem binds to this via AncestorType. -->
+             to Stretch/Center. Workaround: set Left/Center explicitly so ListBoxItem AncestorType
+             bindings pick up WPF-like values. -->
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ListBox}">
                     <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" Padding="1">
-                        <!-- OpenSilver adaptation: in WPF, the ScrollViewer inherits ScrollViewer.HorizontalScrollBarVisibility
-                 and VerticalScrollBarVisibility attached properties from the parent ListBox automatically.
-                 In OpenSilver this inheritance doesn't work, so we bind them explicitly via TemplateBinding. -->
+                        <!-- OpenSilver adaptation: in WPF, ScrollViewer inherits ScrollViewer.HorizontalScrollBarVisibility
+                 / VerticalScrollBarVisibility from the parent ListBox. OpenSilver does not inherit these.
+                 Workaround: TemplateBinding both visibility properties onto the template ScrollViewer. -->
                         <ScrollViewer Padding="{TemplateBinding Padding}" Focusable="false"
                           HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
                           VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
@@ -456,12 +452,10 @@
            BasedOn="{StaticResource WpfDefaultListBoxStyle}" />
 
     <!--ScrollBar-->
-    <!-- OpenSilver adaptation: WPF ScrollBar uses Track control, static ScrollBar.*Command bindings,
-       SystemParameters.*Key dynamic resources, and separate templates for each orientation via Style.Triggers.
-       None of these are available in OpenSilver. Rewritten using the proven OpenSilver pattern from the
-       Modern theme: named elements (VerticalSmallDecrease, VerticalThumb, etc.), VisualStateManager,
-       both orientations in one template toggled by Visibility.
-       Aero2 arrow Path data, colors, and 18px proportions are preserved. -->
+    <!-- OpenSilver adaptation: WPF uses Track + ScrollBar.*Command bindings and per-orientation Style.Triggers.
+       OpenSilver ScrollBar requires Silverlight-named parts (VerticalThumb, VerticalSmallDecrease, …).
+       Workaround: single dual-orientation template with named parts + VSM (Modern theme pattern);
+       Track from WpfCompat unused; Aero2 glyph/colors/18px proportions kept. -->
     <Style x:Key="WpfDefaultScrollBarStyle" TargetType="ScrollBar">
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Value" Value="0"/>
@@ -676,12 +670,11 @@
     </Style>
 
     <!--Slider-->
-    <!-- OpenSilver adaptation: WPF Slider uses Track control, Slider.DecreaseLarge/IncreaseLarge static
-       commands, TickBar controls, and separate templates for horizontal/vertical via Style.Triggers.
-       None of these are available in OpenSilver. Rewritten using the OpenSilver pattern from the Modern
-       theme: named elements (HorizontalThumb, HorizontalTrackLargeChangeDecreaseRepeatButton, etc.),
-       both orientations in one template toggled by Visibility.
-       Aero2 track/thumb colors and proportions (11x18 / 18x11 thumb) are preserved. TickBar omitted. -->
+    <!-- OpenSilver adaptation: WPF uses Track, DecreaseLarge/IncreaseLarge commands, TickBar, and
+       per-orientation Style.Triggers. OpenSilver Slider requires Silverlight-named parts
+       (HorizontalThumb, HorizontalTrackLargeChangeDecreaseRepeatButton, …).
+       Workaround: dual-orientation named-part template (Modern theme pattern); Track unused;
+       TickBar omitted; Aero2 track/thumb colors and 11x18 / 18x11 proportions kept. -->
     <Style x:Key="WpfDefaultSliderStyle" TargetType="Slider">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
@@ -738,11 +731,10 @@
            BasedOn="{StaticResource WpfDefaultSliderStyle}" />
 
     <!--TreeView-->
-  <!-- OpenSilver adaptation: removed the following that cause build errors:
-       - ScrollViewer.PanningMode="Both" : PanningMode type not available
-       - Stylus.IsFlicksEnabled="False" : System.Windows.Input.Stylus type not available
-       - VirtualizingPanel.IsVirtualizing trigger + VirtualizingStackPanel ItemsPanel :
-         VirtualizingPanel not fully available in OpenSilver -->
+  <!-- OpenSilver adaptation:
+       - ScrollViewer.PanningMode: omitted (not available; no substitute).
+       - VirtualizingPanel / VirtualizingStackPanel ItemsPanel trigger: omitted (not fully available);
+         default non-virtualizing ItemsPresenter layout used. -->
   <Style x:Key="WpfDefaultTreeViewStyle" TargetType="{x:Type TreeView}">
         <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.WindowBrushKey}"/>
         <Setter Property="BorderBrush" Value="{StaticResource TreeView.Static.Border}"/>
@@ -751,6 +743,7 @@
         <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.ControlTextBrushKey}"/>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -777,13 +770,11 @@
 
     <!--TreeViewItem-->
     <!-- OpenSilver adaptation: WPF TreeViewItem uses ControlTemplate.Triggers for IsExpanded, HasItems,
-       IsSelected, and IsSelectionActive. OpenSilver's TreeViewItem requires VisualStateManager with
-       specific state groups: ExpansionStates (Collapsed/Expanded), HasItemsStates (HasItems/NoItems),
-       SelectionStates (Unselected/Selected/SelectedInactive). Template rewritten accordingly.
-       Also: ContentPresenter.ContentSource="Header" not available, uses Content="{TemplateBinding Header}".
-       Also: Header is a Button (ClickMode="Hover") instead of a plain ContentPresenter, following the
-       Modern theme pattern, to ensure clicks on child items properly trigger selection.
-       Also: FocusVisualStyle setter removed (was {x:Null} referencing a custom empty style). -->
+       IsSelected, and IsSelectionActive. OpenSilver requires VisualStateManager state groups
+       (ExpansionStates, HasItemsStates, SelectionStates).
+       Workaround: VSM-based template; Header is a Button (ClickMode="Hover") instead of a plain
+       ContentPresenter (Modern theme pattern) so child-item clicks select correctly;
+       FocusVisualStyle omitted (WPF used {x:Null} empty style). -->
     <Style x:Key="WpfDefaultTreeViewItemStyle" TargetType="TreeViewItem">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="HorizontalContentAlignment" Value="{Binding Path=HorizontalContentAlignment,RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"/>
@@ -940,10 +931,10 @@
            BasedOn="{StaticResource WpfDefaultTreeViewItemStyle}" />
 
   <!--ComboBoxItem-->
-  <!-- OpenSilver adaptation: replaced AncestorType bindings for HorizontalContentAlignment and
-       VerticalContentAlignment with hardcoded values. The original WPF bindings resolve through the
-       Popup's logical tree to the parent ComboBox, but OpenSilver's Popup is a separate visual tree
-       so ancestor bindings can't reach the ComboBox. -->
+  <!-- OpenSilver adaptation: WPF binds HorizontalContentAlignment/VerticalContentAlignment to the
+       ancestor ItemsControl (ComboBox) through the Popup logical tree. OpenSilver Popup is a separate
+       visual tree, so AncestorType bindings cannot reach the ComboBox.
+       Workaround: hardcode Left/Center (matches typical ComboBox defaults). -->
   <Style x:Key="WpfDefaultComboBoxItemStyle" TargetType="{x:Type ComboBoxItem}">
     <Setter Property="SnapsToDevicePixels" Value="True"/>
     <Setter Property="Padding" Value="4,1"/>
@@ -988,12 +979,14 @@
            BasedOn="{StaticResource WpfDefaultComboBoxItemStyle}" />
 
   <!--ComboBox-->
-  <!-- OpenSilver adaptation: removed SystemDropShadowChrome (not available), replaced
-       {x:Static SystemParameters/SystemColors} with Theme_ keys and hardcoded values,
-       removed editable mode template (Style.Triggers on IsEditable), removed
-       VirtualizingPanel.IsVirtualizingWhenGrouping MultiTrigger, ScrollViewer.PanningMode,
-       Stylus.IsFlicksEnabled, RenderOptions.ClearTypeHint (not available).
-       Otherwise uses the original WPF ControlTemplate.Triggers approach. -->
+  <!-- OpenSilver adaptation:
+       - SystemDropShadowChrome: workaround — DropShadowEffect on DropDownBorder.
+       - SystemFonts / SystemColors keys: workaround — Theme_ brushes and hardcoded values.
+       - Editable IsEditable template triggers: omitted (IsEditable not implemented).
+       - VirtualizingPanel.IsVirtualizingWhenGrouping MultiTrigger: omitted (not available).
+       - ScrollViewer.PanningMode: omitted (not available; no substitute).
+       - ContentPresenter must be named "ContentPresenter" (OpenSilver template part that receives SelectionBoxItem).
+       - RenderOptions.ClearTypeHint from OpenSilver.WpfCompat. -->
 
   <Style x:Key="ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
     <Setter Property="OverridesDefaultStyle" Value="true"/>
@@ -1042,6 +1035,7 @@
     <Setter Property="Padding" Value="6,3,5,3"/>
     <Setter Property="HorizontalContentAlignment" Value="Left"/>
     <Setter Property="ScrollViewer.CanContentScroll" Value="true"/>
+    <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type ComboBox}">
@@ -1056,15 +1050,17 @@
                   <DropShadowEffect ShadowDepth="2" Direction="315" Opacity="0.3" BlurRadius="4"/>
                 </Border.Effect>
                 <ScrollViewer x:Name="DropDownScrollViewer" BorderThickness="0" Padding="0">
-                  <ItemsPresenter x:Name="ItemsPresenter" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                  <Grid RenderOptions.ClearTypeHint="Enabled">
+                    <ItemsPresenter x:Name="ItemsPresenter" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                  </Grid>
                 </ScrollViewer>
               </Border>
             </Popup>
             <ToggleButton x:Name="toggleButton" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxToggleButton}" Grid.ColumnSpan="2"/>
-            <!-- OpenSilver adaptation: removed Content="{TemplateBinding SelectionBoxItem}" and
-                 ContentTemplateSelector (not available). OpenSilver populates this ContentPresenter
-                 internally by its name "ContentPresenter". -->
-            <ContentPresenter x:Name="ContentPresenter" ContentTemplate="{TemplateBinding ItemTemplate}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <!-- OpenSilver adaptation: keep x:Name="ContentPresenter" (OpenSilver ComboBox template part).
+                 Also TemplateBind SelectionBoxItem/SelectionBoxItemTemplate/ItemTemplateSelector like WPF;
+                 runtime still writes into this part on selection change. -->
+            <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="HasItems" Value="false">
@@ -1082,8 +1078,10 @@
            BasedOn="{StaticResource WpfDefaultComboBoxStyle}" />
 
   <!--ToolTip-->
-  <!-- OpenSilver adaptation: removed SystemFonts.*Key DynamicResource setters (SystemFonts not available),
-       HasDropShadow setter, RenderOptions.ClearTypeHint setter (types not available) -->
+  <!-- OpenSilver adaptation:
+       - SystemFonts.*Key setters: omitted (WpfCompat SystemFonts stubs alert NotImplemented).
+       - HasDropShadow / SystemDropShadowChrome: workaround — DropShadowEffect on the border.
+       - RenderOptions.ClearTypeHint from OpenSilver.WpfCompat. -->
   <Style x:Key="WpfDefaultToolTipStyle" TargetType="ToolTip">
     <Setter Property="Background" Value="{StaticResource ToolTip.Static.Background}"/>
     <Setter Property="BorderBrush" Value="{StaticResource ToolTip.Static.Border}"/>
@@ -1096,7 +1094,10 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ToolTip">
-          <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+          <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True" RenderOptions.ClearTypeHint="Enabled">
+            <Border.Effect>
+              <DropShadowEffect ShadowDepth="2" Direction="315" Opacity="0.3" BlurRadius="4"/>
+            </Border.Effect>
             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
           </Border>
         </ControlTemplate>
@@ -1107,8 +1108,10 @@
            BasedOn="{StaticResource WpfDefaultToolTipStyle}" />
 
   <!--ProgressBar-->
-  <!-- OpenSilver adaptation: uses UseWpfBehavior=True to switch to WPF-style PART_ template parts
-       and indeterminate animation. Removed LayoutTransform trigger for vertical Orientation (not available). -->
+  <!-- OpenSilver adaptation: Prefer UseWpfBehavior=True for WPF PART_ template parts and indeterminate
+       animation (setter currently commented pending runtime enablement).
+       Workaround for vertical Orientation: LayoutTransform trigger omitted (not available); horizontal
+       PART_Indicator / PART_Track layout only. -->
   <Style x:Key="WpfDefaultProgressBarStyle" TargetType="{x:Type ProgressBar}">
     <!--<Setter Property="UseWpfBehavior" Value="True"/>-->
     <Setter Property="Foreground" Value="{StaticResource ProgressBar.Progress}"/>
@@ -1196,10 +1199,11 @@
          BasedOn="{StaticResource WpfDefaultMenuStyle}" />
 
   <!--ContextMenu-->
-  <!-- OpenSilver adaptation: removed SystemDropShadowChrome (replaced with DropShadowEffect),
-       SystemFonts.*Key setters, HasDropShadow, ScrollViewer.PanningMode, Stylus.IsFlicksEnabled,
-       Grid.IsSharedSizeScope, RenderOptions.ClearTypeHint, ComponentResourceKey ScrollViewer style
-       (types not available). Simplified template. -->
+  <!-- OpenSilver adaptation:
+       - SystemDropShadowChrome / HasDropShadow: workaround — DropShadowEffect on the border.
+       - SystemFonts.*Key setters: omitted (stubs alert NotImplemented); Theme_ brushes used for text.
+       - MenuScrollViewer ComponentResourceKey style: workaround — plain ItemsPresenter (no scroll-repeat buttons).
+       - ScrollViewer.PanningMode: omitted (not available; no substitute). -->
   <Style x:Key="WpfDefaultContextMenuStyle" TargetType="{x:Type ContextMenu}">
     <Setter Property="Background" Value="{StaticResource Menu.Static.Background}"/>
     <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.MenuTextBrushKey}"/>
@@ -1207,6 +1211,8 @@
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="BorderBrush" Value="{StaticResource Menu.Static.Border}"/>
     <Setter Property="Padding" Value="2"/>
+    <Setter Property="Grid.IsSharedSizeScope" Value="True"/>
+    <Setter Property="Stylus.IsFlicksEnabled" Value="False"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type ContextMenu}">
@@ -1214,11 +1220,11 @@
             <Border.Effect>
               <DropShadowEffect ShadowDepth="2" Direction="315" Opacity="0.3" BlurRadius="4"/>
             </Border.Effect>
-            <Grid>
+            <Grid RenderOptions.ClearTypeHint="Enabled">
               <Rectangle Fill="{StaticResource Menu.Static.GutterFill}" HorizontalAlignment="Left" Width="28" Margin="1,2" RadiusX="2" RadiusY="2"/>
               <Rectangle HorizontalAlignment="Left" Width="1" Margin="29,2,0,2" Fill="{StaticResource Menu.Static.Separator}"/>
               <Rectangle HorizontalAlignment="Left" Width="1" Margin="30,2,0,2" Fill="White"/>
-              <ItemsPresenter x:Name="ItemsPresenter" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+              <ItemsPresenter x:Name="ItemsPresenter" Margin="{TemplateBinding Padding}" KeyboardNavigation.DirectionalNavigation="Cycle" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
             </Grid>
           </Border>
         </ControlTemplate>
@@ -1230,8 +1236,9 @@
 
   <!--MenuItem-->
   <!-- Adapted from PresentationFramework.Aero2 Aero2.NormalColor.xaml.
-       OpenSilver adaptations: Content binding instead of ContentSource, no SharedSizeGroup,
-       no MenuScrollViewer / PopupAnimation / PlacementTarget / Focusable on Popup. -->
+       OpenSilver adaptations:
+       - MenuScrollViewer ComponentResourceKey: workaround — ItemsPresenter directly (no scroll-repeat chrome).
+       - PopupAnimation: omitted (property exists but MenuItem drives PART_Popup open/close). -->
   <Geometry x:Key="Checkmark">F1 M 10.0,1.2 L 4.7,9.1 L 4.5,9.1 L 0,5.2 L 1.3,3.5 L 4.3,6.1L 8.3,0 L 10.0,1.2 Z</Geometry>
   <Geometry x:Key="SubmenuArrow">M 0,0 L 4,3.5 L 0,7 Z</Geometry>
 
@@ -1242,9 +1249,9 @@
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <ContentPresenter x:Name="Icon" Content="{TemplateBinding Icon}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="16" Height="16" Margin="3"/>
+        <ContentPresenter x:Name="Icon" ContentSource="Icon" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="16" Height="16" Margin="3"/>
         <Path x:Name="GlyphPanel" Data="{StaticResource Checkmark}" FlowDirection="LeftToRight" Margin="3" Visibility="Collapsed" VerticalAlignment="Center" Fill="{DynamicResource Theme_SystemColors.MenuTextBrushKey}"/>
-        <ContentPresenter x:Name="menuHeaderContainer" Grid.Column="1" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+        <ContentPresenter x:Name="menuHeaderContainer" Grid.Column="1" ContentSource="Header" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
       </Grid>
     </Border>
     <ControlTemplate.Triggers>
@@ -1281,14 +1288,14 @@
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <ContentPresenter x:Name="Icon" Content="{TemplateBinding Icon}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="16" Height="16" Margin="3"/>
+        <ContentPresenter x:Name="Icon" ContentSource="Icon" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="16" Height="16" Margin="3"/>
         <Path x:Name="GlyphPanel" Data="{StaticResource Checkmark}" FlowDirection="LeftToRight" Margin="3" Visibility="Collapsed" VerticalAlignment="Center" Fill="{TemplateBinding Foreground}"/>
-        <ContentPresenter x:Name="menuHeaderContainer" Grid.Column="1" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
-        <Popup x:Name="PART_Popup" AllowsTransparency="True" IsOpen="{TemplateBinding IsSubmenuOpen}" Placement="Bottom">
+        <ContentPresenter x:Name="menuHeaderContainer" Grid.Column="1" ContentSource="Header" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+        <Popup x:Name="PART_Popup" AllowsTransparency="True" IsOpen="{TemplateBinding IsSubmenuOpen}" Placement="Bottom" PlacementTarget="{Binding ElementName=templateRoot}">
           <Border x:Name="SubMenuBorder" Background="{StaticResource Menu.Bar.Background}" BorderBrush="{StaticResource Menu.Static.Border}" BorderThickness="1" Padding="2">
-            <Grid>
+            <Grid RenderOptions.ClearTypeHint="Enabled">
               <Rectangle HorizontalAlignment="Left" Width="1" Margin="29,2,0,2" Fill="{StaticResource Menu.Static.Separator}"/>
-              <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+              <ItemsPresenter Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
             </Grid>
           </Border>
         </Popup>
@@ -1325,18 +1332,18 @@
     <Border x:Name="templateRoot" SnapsToDevicePixels="True" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
       <Grid Margin="-1">
         <Grid.ColumnDefinitions>
-          <ColumnDefinition MinWidth="22" Width="Auto"/>
+          <ColumnDefinition MinWidth="22" SharedSizeGroup="MenuItemIconColumnGroup" Width="Auto"/>
           <ColumnDefinition Width="13"/>
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="30"/>
-          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition SharedSizeGroup="MenuItemIGTColumnGroup" Width="Auto"/>
           <ColumnDefinition Width="20"/>
         </Grid.ColumnDefinitions>
-        <ContentPresenter x:Name="Icon" Content="{TemplateBinding Icon}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="16" Height="16" Margin="3"/>
+        <ContentPresenter x:Name="Icon" ContentSource="Icon" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="16" Height="16" Margin="3"/>
         <Border x:Name="GlyphPanel" Visibility="Hidden" Height="22" Width="22" VerticalAlignment="Center" HorizontalAlignment="Center" Background="{StaticResource MenuItem.Highlight.Background}" BorderBrush="{StaticResource MenuItem.Highlight.Border}" BorderThickness="1" ClipToBounds="False" Margin="-1,0,0,0">
           <Path x:Name="Glyph" Data="{StaticResource Checkmark}" FlowDirection="LeftToRight" Height="11" Width="10" Fill="{DynamicResource Theme_SystemColors.MenuTextBrushKey}"/>
         </Border>
-        <ContentPresenter x:Name="menuHeaderContainer" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+        <ContentPresenter x:Name="menuHeaderContainer" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" ContentSource="Header" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
         <TextBlock x:Name="menuGestureText" Grid.Column="4" Text="{TemplateBinding InputGestureText}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" Opacity="0.7"/>
       </Grid>
     </Border>
@@ -1371,25 +1378,25 @@
     <Border x:Name="templateRoot" SnapsToDevicePixels="True" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}">
       <Grid Margin="-1">
         <Grid.ColumnDefinitions>
-          <ColumnDefinition MinWidth="22" Width="Auto"/>
+          <ColumnDefinition MinWidth="22" SharedSizeGroup="MenuItemIconColumnGroup" Width="Auto"/>
           <ColumnDefinition Width="13"/>
           <ColumnDefinition Width="*"/>
           <ColumnDefinition Width="30"/>
-          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition SharedSizeGroup="MenuItemIGTColumnGroup" Width="Auto"/>
           <ColumnDefinition Width="20"/>
         </Grid.ColumnDefinitions>
-        <ContentPresenter x:Name="Icon" Content="{TemplateBinding Icon}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="16" Height="16" Margin="3"/>
+        <ContentPresenter x:Name="Icon" ContentSource="Icon" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" HorizontalAlignment="Center" Width="16" Height="16" Margin="3"/>
         <Border x:Name="GlyphPanel" BorderThickness="1" Height="22" Width="22" Visibility="Hidden" VerticalAlignment="Center" Margin="-1,0,0,0" BorderBrush="{StaticResource MenuItem.Highlight.Border}" Background="{StaticResource MenuItem.Highlight.Background}">
           <Path x:Name="Glyph" Data="{StaticResource Checkmark}" FlowDirection="LeftToRight" Height="11" Width="9" Fill="{DynamicResource Theme_SystemColors.MenuTextBrushKey}"/>
         </Border>
-        <ContentPresenter x:Name="menuHeaderContainer" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+        <ContentPresenter x:Name="menuHeaderContainer" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" ContentSource="Header" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
         <TextBlock x:Name="menuGestureText" Grid.Column="4" Text="{TemplateBinding InputGestureText}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" Opacity="0.7"/>
         <Path x:Name="RightArrow" Grid.Column="5" Data="{StaticResource SubmenuArrow}" Margin="10,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" Fill="{DynamicResource Theme_SystemColors.MenuTextBrushKey}"/>
-        <Popup x:Name="PART_Popup" AllowsTransparency="True" IsOpen="{TemplateBinding IsSubmenuOpen}" Placement="Right" HorizontalOffset="-2" VerticalOffset="-3">
+        <Popup x:Name="PART_Popup" AllowsTransparency="True" IsOpen="{TemplateBinding IsSubmenuOpen}" Placement="Right" HorizontalOffset="-2" VerticalOffset="-3" PlacementTarget="{Binding ElementName=templateRoot}">
           <Border x:Name="SubMenuBorder" Background="{StaticResource Menu.Bar.Background}" BorderBrush="{StaticResource Menu.Static.Border}" BorderThickness="1" Padding="2">
-            <Grid>
+            <Grid RenderOptions.ClearTypeHint="Enabled">
               <Rectangle HorizontalAlignment="Left" Width="1" Margin="29,2,0,2" Fill="{DynamicResource Theme_SystemColors.ControlDarkBrushKey}"/>
-              <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+              <ItemsPresenter Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
             </Grid>
           </Border>
         </Popup>
@@ -1449,9 +1456,11 @@
          BasedOn="{StaticResource WpfDefaultMenuItemStyle}" />
 
   <!--Separator-->
-  <!-- Aero2 menu separator uses Margin 30,0,0,0 in the template (MenuItem.SeparatorStyleKey).
-       OpenSilver does not expose SeparatorStyleKey, so menu separators use the default style. -->
-  <Style x:Key="WpfDefaultSeparatorStyle" TargetType="{x:Type Separator}">
+  <!-- OpenSilver adaptation: Aero2 keys menu separators with MenuItem.SeparatorStyleKey.
+       Workaround: define the style under {x:Static MenuItemCompat.SeparatorStyleKey} (WpfCompat) and
+       also base the default Separator style on it, because OpenSilver MenuItem does not apply
+       SeparatorStyleKey to separator children. -->
+  <Style x:Key="{x:Static wpf:MenuItemCompat.SeparatorStyleKey}" TargetType="{x:Type Separator}">
     <Setter Property="Background" Value="#FFD7D7D7"/>
     <Setter Property="BorderBrush" Value="#FFD7D7D7"/>
     <Setter Property="MinHeight" Value="1"/>
@@ -1465,13 +1474,15 @@
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="WpfDefaultSeparatorStyle" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static wpf:MenuItemCompat.SeparatorStyleKey}}" />
   <Style TargetType="Separator"
          BasedOn="{StaticResource WpfDefaultSeparatorStyle}" />
 
   <!--Thumb (general/drag)-->
-  <!-- OpenSilver adaptation: replaced {x:Static SystemColors.*} with Theme_ keys,
-       removed Stylus.IsPressAndHoldEnabled (not available).
-       Uses the Aero2 default Thumb style with beveled edge borders. -->
+  <!-- OpenSilver adaptation:
+       - {x:Static SystemColors.*}: workaround — Theme_ brush keys.
+       - Stylus.IsPressAndHoldEnabled: omitted (not available; no substitute).
+       Aero2 beveled-edge Thumb template kept. -->
   <Style x:Key="WpfDefaultThumbStyle" TargetType="Thumb">
     <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.ControlBrushKey}"/>
     <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.ControlTextBrushKey}"/>
