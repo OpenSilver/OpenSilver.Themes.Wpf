@@ -40,12 +40,12 @@
                                 <VisualState Name="Normal" />
                                 <VisualState Name="Disabled">
                                     <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="PART_DisabledVisual" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                        <DoubleAnimation Storyboard.TargetName="DisabledVisual" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
                                     </Storyboard>
                                 </VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
-                        <Grid x:Name="PART_Root"
+                        <Grid x:Name="Root"
                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                             <Grid.Resources>
@@ -153,7 +153,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1"
+                            <Button x:Name="Button" Grid.Row="0" Grid.Column="1"
                                     Template="{StaticResource DropDownButtonTemplate}"
                                     Foreground="{TemplateBinding Foreground}" 
                                     Width="20"
@@ -161,13 +161,12 @@
                                     Focusable="False" 
                                     VerticalAlignment="Top"
                                     HorizontalAlignment="Left" />
-													<!-- Need to set UseWpfBehavior="True" -->
-                            <DatePickerTextBox x:Name="PART_TextBox" 
+                            <DatePickerTextBox x:Name="TextBox" 
                                 Grid.Row="0" Grid.Column="0"                                 
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 Focusable="{TemplateBinding Focusable}" />
-                            <Grid x:Name="PART_DisabledVisual" 
+                            <Grid x:Name="DisabledVisual" 
                                   Opacity="0" 
                                   IsHitTestVisible="False" 
                                   Grid.Row="0" Grid.Column="0"
@@ -179,20 +178,18 @@
                                 <Rectangle Grid.Row="0" Grid.Column="0" RadiusX="1" RadiusY="1" Fill="#A5FFFFFF"/>
                                 <Rectangle Grid.Row="0" Grid.Column="1" RadiusX="1" RadiusY="1" Fill="#A5FFFFFF" Height="18" Width="19" Margin="3,0,3,0" />
                             </Grid>
-                            <!-- OpenSilver adaptation: WPF nests PART_Popup inside PART_DisabledVisual.
-                                 Workaround: place Popup as a sibling outside PART_DisabledVisual so
-                                 placement still works when the disabled overlay is present.
-                                 WPF StaysOpen="False" → OpenSilver StayOpen="False" (different property name). -->
-                            <Popup x:Name="PART_Popup" 
-                                   PlacementTarget="{Binding ElementName=PART_TextBox}"
-                                   Placement="Bottom"
-                                   StayOpen="False"
-                                   AllowsTransparency="True" />
+                            <!-- OpenSilver adaptation: the DatePicker template part must be named
+                                 "Popup" (not "PART_Popup"); OpenSilver's DatePicker looks up parts as
+                                 Root/TextBox/Button/Popup with no PART_ prefix. Without the correct name
+                                 the drop-down button click handler is never wired up and the calendar
+                                 never opens. Positioning is handled in code (SetPopUpPosition), so no
+                                 Placement/PlacementTarget is set here, matching OpenSilver's own theme. -->
+                            <Popup x:Name="Popup" />
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <DataTrigger Binding="{Binding Path=(SystemParameters.HighContrast)}" Value="false">
-                            <Setter TargetName="PART_TextBox" Property="Foreground" Value="{Binding Path=Foreground,RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Setter TargetName="TextBox" Property="Foreground" Value="{Binding Path=Foreground,RelativeSource={RelativeSource TemplatedParent}}" />
                         </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -542,7 +539,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CalendarItem">
-                    <Grid x:Name="PART_Root">
+                    <Grid x:Name="Root">
                         <Grid.Resources>
                             <SolidColorBrush x:Key="DisabledBrush" Color="#A5FFFFFF" />
                         </Grid.Resources>
@@ -551,7 +548,7 @@
                                 <VisualState Name="Normal" />
                                 <VisualState Name="Disabled">
                                     <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="PART_DisabledVisual" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
+                                        <DoubleAnimation Storyboard.TargetName="DisabledVisual" Storyboard.TargetProperty="Opacity" To="1" Duration="0" />
                                     </Storyboard>
                                 </VisualState>
                             </VisualStateGroup>
@@ -679,28 +676,28 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <Button x:Name="PART_PreviousButton" 
+                                    <Button x:Name="PreviousButton" 
                                             Grid.Row="0" Grid.Column="0"
                                             Template="{StaticResource PreviousButtonTemplate}" 
                                             Height="20" Width="28" 
                                             HorizontalAlignment="Left" 
                                             Focusable="False" />
 
-                                    <Button x:Name="PART_HeaderButton"                                             
+                                    <Button x:Name="HeaderButton"                                             
                                             Grid.Row="0" Grid.Column="1" 
                                             Template="{StaticResource HeaderButtonTemplate}" 
                                             HorizontalAlignment="Center" VerticalAlignment="Center" 
                                             FontWeight="Bold" FontSize="10.5" 
                                             Focusable="False" />
 
-                                    <Button x:Name="PART_NextButton" 
+                                    <Button x:Name="NextButton" 
                                             Grid.Row="0" Grid.Column="2" 
                                             Height="20" Width="28" 
                                             HorizontalAlignment="Right" 
                                             Template="{StaticResource NextButtonTemplate}" 
                                             Focusable="False" />
 
-                                    <Grid x:Name="PART_MonthView" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Visible" Margin="6,-1,6,6" HorizontalAlignment="Center">
+                                    <Grid x:Name="MonthView" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Visible" Margin="6,-1,6,6" HorizontalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
                                             <RowDefinition Height="Auto"/>
@@ -721,7 +718,7 @@
                                         </Grid.ColumnDefinitions>
                                     </Grid>
 
-                                    <Grid x:Name="PART_YearView" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Hidden" Margin="6,-3,7,6" HorizontalAlignment="Center">
+                                    <Grid x:Name="YearView" Grid.Row="1" Grid.ColumnSpan="3" Visibility="Hidden" Margin="6,-3,7,6" HorizontalAlignment="Center">
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto"/>
                                             <RowDefinition Height="Auto"/>
@@ -737,11 +734,11 @@
                                 </Grid>
                             </Border>
                         </Border>
-                        <Rectangle x:Name="PART_DisabledVisual" Opacity="0" Visibility="Collapsed" Stretch="Fill" StrokeThickness="1" RadiusX="2" RadiusY="2" Stroke="{StaticResource DisabledBrush}" Fill="{StaticResource DisabledBrush}"/>
+                        <Rectangle x:Name="DisabledVisual" Opacity="0" Visibility="Collapsed" Stretch="Fill" StrokeThickness="1" RadiusX="2" RadiusY="2" Stroke="{StaticResource DisabledBrush}" Fill="{StaticResource DisabledBrush}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="PART_DisabledVisual" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="DisabledVisual" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <DataTrigger Value="Year">
                             <DataTrigger.Binding>
@@ -751,8 +748,8 @@
                                     </Binding.RelativeSource>
                                 </Binding>
                             </DataTrigger.Binding>
-                            <Setter TargetName="PART_MonthView" Property="Visibility" Value="Hidden" />
-                            <Setter TargetName="PART_YearView" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="MonthView" Property="Visibility" Value="Hidden" />
+                            <Setter TargetName="YearView" Property="Visibility" Value="Visible" />
                         </DataTrigger>
                         <DataTrigger Value="Decade">
                             <DataTrigger.Binding>
@@ -762,8 +759,8 @@
                                     </Binding.RelativeSource>
                                 </Binding>
                             </DataTrigger.Binding>
-                            <Setter TargetName="PART_MonthView" Property="Visibility" Value="Hidden" />
-                            <Setter TargetName="PART_YearView" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="MonthView" Property="Visibility" Value="Hidden" />
+                            <Setter TargetName="YearView" Property="Visibility" Value="Visible" />
                         </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -800,9 +797,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="controls:Calendar">
-                    <StackPanel x:Name="PART_Root" HorizontalAlignment="Center">
+                    <StackPanel x:Name="Root" HorizontalAlignment="Center">
                         <CalendarItem 
-                            x:Name="PART_CalendarItem" 
+                            x:Name="CalendarItem" 
                             Style="{TemplateBinding CalendarItemStyle}"
                             Background="{TemplateBinding Background}" 
                             BorderBrush="{TemplateBinding BorderBrush}" 
