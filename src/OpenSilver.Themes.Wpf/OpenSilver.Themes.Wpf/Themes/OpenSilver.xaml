@@ -1457,10 +1457,9 @@
 
   <!--Separator-->
   <!-- OpenSilver adaptation: Aero2 keys menu separators with MenuItem.SeparatorStyleKey.
-       Workaround: define the style under {x:Static MenuItemCompat.SeparatorStyleKey} (WpfCompat) and
-       also base the default Separator style on it, because OpenSilver MenuItem does not apply
+       Workaround: base the default Separator style on it, because OpenSilver MenuItem does not apply
        SeparatorStyleKey to separator children. -->
-  <Style x:Key="{x:Static wpf:MenuItemCompat.SeparatorStyleKey}" TargetType="{x:Type Separator}">
+  <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="{x:Type Separator}">
     <Setter Property="Background" Value="#FFD7D7D7"/>
     <Setter Property="BorderBrush" Value="#FFD7D7D7"/>
     <Setter Property="MinHeight" Value="1"/>
@@ -1474,7 +1473,7 @@
       </Setter.Value>
     </Setter>
   </Style>
-  <Style x:Key="WpfDefaultSeparatorStyle" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static wpf:MenuItemCompat.SeparatorStyleKey}}" />
+  <Style x:Key="WpfDefaultSeparatorStyle" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static MenuItem.SeparatorStyleKey}}" />
   <Style TargetType="Separator"
          BasedOn="{StaticResource WpfDefaultSeparatorStyle}" />
 
