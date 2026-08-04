@@ -1,6 +1,5 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:wpf="clr-namespace:System.Windows.Controls;assembly=OpenSilver.WpfCompat">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!-- Skipped controls (Silverlight/OpenSilver-only, no WPF Aero2 equivalent):
        - ChildWindow : OpenSilver-specific modal dialog. Could be styled to resemble a WPF Window.
@@ -1456,9 +1455,8 @@
          BasedOn="{StaticResource WpfDefaultMenuItemStyle}" />
 
   <!--Separator-->
-  <!-- OpenSilver adaptation: Aero2 keys menu separators with MenuItem.SeparatorStyleKey.
-       Workaround: base the default Separator style on it, because OpenSilver MenuItem does not apply
-       SeparatorStyleKey to separator children. -->
+  <!-- Menu separators: OpenSilver MenuItem applies MenuItem.SeparatorStyleKey to Separator children
+       (same as WPF). Default Separator below matches Aero2's standalone Separator, not the menu key. -->
   <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="{x:Type Separator}">
     <Setter Property="Background" Value="#FFD7D7D7"/>
     <Setter Property="BorderBrush" Value="#FFD7D7D7"/>
@@ -1473,7 +1471,18 @@
       </Setter.Value>
     </Setter>
   </Style>
-  <Style x:Key="WpfDefaultSeparatorStyle" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static MenuItem.SeparatorStyleKey}}" />
+  <Style x:Key="WpfDefaultSeparatorStyle" TargetType="{x:Type Separator}">
+    <Setter Property="Background" Value="{DynamicResource Theme_SystemColors.ControlDarkBrushKey}"/>
+    <Setter Property="Margin" Value="0,2,0,2"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Separator}">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Height="1" SnapsToDevicePixels="True"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style TargetType="Separator"
          BasedOn="{StaticResource WpfDefaultSeparatorStyle}" />
 
