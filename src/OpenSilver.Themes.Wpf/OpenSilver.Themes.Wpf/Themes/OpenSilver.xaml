@@ -431,7 +431,7 @@
                         <!-- OpenSilver adaptation: in WPF, ScrollViewer inherits ScrollViewer.HorizontalScrollBarVisibility
                  / VerticalScrollBarVisibility from the parent ListBox. OpenSilver does not inherit these.
                  Workaround: TemplateBinding both visibility properties onto the template ScrollViewer. -->
-                        <ScrollViewer Padding="{TemplateBinding Padding}" Focusable="false"
+                        <ScrollViewer x:Name="ScrollViewer" Padding="{TemplateBinding Padding}" Focusable="false"
                           HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
                           VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
                             <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
