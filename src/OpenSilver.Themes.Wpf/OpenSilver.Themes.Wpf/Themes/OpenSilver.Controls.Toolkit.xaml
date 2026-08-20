@@ -222,7 +222,6 @@
 
     <!-- Expander -->
     <Style x:Key="WpfDefaultExpanderStyle" TargetType="controlsToolkit:Expander">
-        <!--<Setter Property="UseWpfBehavior" Value="True"/>-->
         <Setter Property="Foreground" Value="{DynamicResource Theme_SystemColors.ControlTextBrushKey}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>

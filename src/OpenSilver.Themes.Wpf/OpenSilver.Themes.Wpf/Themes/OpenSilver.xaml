@@ -1023,7 +1023,6 @@
   </Style>
 
   <Style x:Key="WpfDefaultComboBoxStyle" TargetType="{x:Type ComboBox}">
-    <!--<Setter Property="UseWpfBehavior" Value="True"/>-->
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
     <Setter Property="Background" Value="{StaticResource ComboBox.Static.Background}"/>
     <Setter Property="BorderBrush" Value="{StaticResource ComboBox.Static.Border}"/>
@@ -1056,17 +1055,16 @@
               </Border>
             </Popup>
             <ToggleButton x:Name="toggleButton" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxToggleButton}" Grid.ColumnSpan="2"/>
-            <!-- OpenSilver adaptation: keep x:Name="ContentPresenter" (OpenSilver ComboBox template part).
-                 Also TemplateBind SelectionBoxItem/SelectionBoxItemTemplate/ItemTemplateSelector like WPF;
-                 runtime still writes into this part on selection change. -->
-            <ContentPresenter x:Name="ContentPresenter" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+            <!-- TemplateBind SelectionBoxItem/SelectionBoxItemTemplate/ItemTemplateSelector
+              like WPF; runtime still writes into this part on selection change. -->
+            <ContentPresenter x:Name="contentPresenter" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="false" Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="HasItems" Value="false">
               <Setter Property="Height" TargetName="DropDownBorder" Value="95"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
-              <Setter TargetName="ContentPresenter" Property="Opacity" Value="0.56"/>
+              <Setter TargetName="contentPresenter" Property="Opacity" Value="0.56"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -1107,12 +1105,9 @@
            BasedOn="{StaticResource WpfDefaultToolTipStyle}" />
 
   <!--ProgressBar-->
-  <!-- OpenSilver adaptation: Prefer UseWpfBehavior=True for WPF PART_ template parts and indeterminate
-       animation (setter currently commented pending runtime enablement).
-       Workaround for vertical Orientation: LayoutTransform trigger omitted (not available); horizontal
-       PART_Indicator / PART_Track layout only. -->
+  <!-- OpenSilver adaptation: Workaround for vertical Orientation: LayoutTransform trigger omitted (not available);
+       horizontal PART_Indicator / PART_Track layout only. -->
   <Style x:Key="WpfDefaultProgressBarStyle" TargetType="{x:Type ProgressBar}">
-    <!--<Setter Property="UseWpfBehavior" Value="True"/>-->
     <Setter Property="Foreground" Value="{StaticResource ProgressBar.Progress}"/>
     <Setter Property="Background" Value="{StaticResource ProgressBar.Background}"/>
     <Setter Property="BorderBrush" Value="{StaticResource ProgressBar.Border}"/>
