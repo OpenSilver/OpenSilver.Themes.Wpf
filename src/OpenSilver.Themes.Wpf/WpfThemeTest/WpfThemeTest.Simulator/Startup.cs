@@ -8,7 +8,7 @@ namespace WpfThemeTest.Simulator
         [STAThread]
         static int Main(string[] args)
         {
-            return SimulatorLauncher.Start(typeof(App));
+            return SimulatorLauncher.Start<App>();
         }
     }
 }

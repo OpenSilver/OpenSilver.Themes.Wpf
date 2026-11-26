@@ -7,7 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="OpenSilver" Version="3.4.0-preview-2026-07-31-170531-166afc29" />
+    <PackageReference Include="OpenSilver" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\OpenSilver.Themes.Wpf\OpenSilver.Themes.Wpf.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -50,10 +54,6 @@
     <Compile Include="Pages\DataGridPage.xaml.cs" />
     <Compile Include="Pages\DefaultControlsPage.xaml.cs" />
     <Compile Include="Pages\WpfControlsPage.xaml.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\OpenSilver.Themes.Wpf\OpenSilver.Themes.Wpf.csproj" />
   </ItemGroup>
 
 </Project>

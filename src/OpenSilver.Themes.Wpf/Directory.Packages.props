@@ -1,0 +1,18 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <OpenSilverVersion Condition=" '$(OpenSilverVersion)' == '' ">3.4.0-preview-2026-11-26-113522-38977eab</OpenSilverVersion>
+    <OpenSilverWpfCompatVersion Condition=" '$(OpenSilverWpfCompatVersion)' == '' ">3.4.0-preview-2026-11-25-195828-77b8c97</OpenSilverWpfCompatVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="OpenSilver" Version="$(OpenSilverVersion)" />
+    <PackageVersion Include="OpenSilver.WebAssembly" Version="$(OpenSilverVersion)" />
+    <PackageVersion Include="OpenSilver.Simulator" Version="$(OpenSilverVersion)" />
+    <PackageVersion Include="OpenSilver.WpfCompat" Version="$(OpenSilverWpfCompatVersion)" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.0" />
+  </ItemGroup>
+
+</Project>

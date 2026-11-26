@@ -9,6 +9,9 @@ on:
         opensilver-version:
             description: 'OpenSilver version'
             required: true
+        wpfcompat-version:
+            description: 'OpenSilver.WpfCompat version'
+            required: true
         version:
             description: 'OpenSilver.Themes.Wpf package version'
             required: false
@@ -37,9 +40,9 @@ jobs:
       - uses: microsoft/setup-msbuild@v1.1
       - name: Inject slug/short variables
         uses: rlespinasse/github-slug-action@v3.x
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '11.x'
           dotnet-quality: 'ga'
 
       - name: Clone the OpenSilver.Themes.Wpf repo
@@ -60,7 +63,7 @@ jobs:
           "value=$v" >> $env:GITHUB_OUTPUT
 
       - name: Build the OpenSilver.Themes.Wpf package
-        run: .\build\Build_NuGet.bat ${{ steps.version.outputs.value }} ${{ github.event.inputs.opensilver-version }}
+        run: .\build\Build_NuGet.bat ${{ steps.version.outputs.value }} ${{ github.event.inputs.opensilver-version }} ${{ github.event.inputs.wpfcompat-version }}
 
       - name: Upload packages to MyGet
         if: ${{ inputs['publish-myget'] }}
