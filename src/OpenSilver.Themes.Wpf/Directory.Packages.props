@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <OpenSilverVersion Condition=" '$(OpenSilverVersion)' == '' ">3.4.0-preview-2026-11-26-113522-38977eab</OpenSilverVersion>
-    <OpenSilverWpfCompatVersion Condition=" '$(OpenSilverWpfCompatVersion)' == '' ">3.4.0-preview-2026-11-25-195828-77b8c97</OpenSilverWpfCompatVersion>
+    <OpenSilverVersion Condition=" '$(OpenSilverVersion)' == '' ">3.4.0</OpenSilverVersion>
+    <OpenSilverWpfCompatVersion Condition=" '$(OpenSilverWpfCompatVersion)' == '' ">3.4.0</OpenSilverWpfCompatVersion>
   </PropertyGroup>
 
   <ItemGroup>
